@@ -17,7 +17,7 @@ services:
       - frontend
 
   duplicati:
-    image: duplicati/duplicati:latest
+    image: duplicati/duplicati:2.3.0.3
     container_name: duplicati
     restart: unless-stopped
     volumes:

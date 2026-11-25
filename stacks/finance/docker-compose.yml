@@ -1,6 +1,6 @@
 services:
   fireflyiii:
-    image: fireflyiii/core:latest
+    image: fireflyiii/core:version-6.6.2
     container_name: fireflyiii
     restart: unless-stopped
     env_file:
@@ -104,7 +104,7 @@ services:
       - fireflyiii
 
   fireflyiii_importer:
-    image: fireflyiii/data-importer:latest
+    image: fireflyiii/data-importer:version-2.3.2
     container_name: fireflyiii_importer
     restart: unless-stopped
     env_file:

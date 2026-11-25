@@ -29,7 +29,7 @@ services:
 
   # MARK: PI-HOLE (ADBLOCK + DNS SERVER)
   pihole:
-    image: pihole/pihole:latest
+    image: pihole/pihole:2025.11.1
     container_name: pihole
     restart: unless-stopped
     depends_on:

@@ -2,7 +2,7 @@ services:
 
   # MARK: HOMEPAGE
   homepage:
-    image: ghcr.io/gethomepage/homepage:latest
+    image: ghcr.io/gethomepage/homepage:v1.12.3
     container_name: homepage
     restart: unless-stopped
     env_file:
@@ -39,7 +39,7 @@ services:
 
   # MARK: STATISTICS FOR STRAVA
   dreeve:
-    image: robiningelbrecht/dreeve:latest
+    image: robiningelbrecht/dreeve:v5.3.2
     container_name: dreeve
     restart: unless-stopped
     env_file: ./dreeve/.env
@@ -72,7 +72,7 @@ services:
       - frontend
 
   dreeve_daemon:
-    image: robiningelbrecht/dreeve:latest
+    image: robiningelbrecht/dreeve:v5.3.2
     container_name: dreeve_daemon
     restart: unless-stopped
     env_file: ./dreeve/.env
@@ -103,7 +103,7 @@ services:
 
   # MARK: YOUR SPOTIFY
   your_spotify:
-    image: lscr.io/linuxserver/your_spotify:latest
+    image: lscr.io/linuxserver/your_spotify:1.20.0-ls167
     container_name: your_spotify
     restart: unless-stopped
     env_file:
@@ -140,7 +140,7 @@ services:
 
   # MARK: MEALIE
   mealie:
-    image: ghcr.io/mealie-recipes/mealie:latest
+    image: ghcr.io/mealie-recipes/mealie:v3.31.0
     container_name: mealie
     restart: unless-stopped
     # ports:
