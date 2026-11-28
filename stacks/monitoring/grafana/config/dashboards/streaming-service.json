@@ -105,7 +105,7 @@
             },
             "targets": [
                 {
-                    "expr": "streaming_jellyfin_watching_users",
+                    "expr": "streaming_jellyfin_watching_users or vector(0)",
                     "refId": "A",
                     "instant": true
                 }

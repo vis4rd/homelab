@@ -1,7 +1,7 @@
 modules:
   jellyfin_movies:
     headers:
-      X-Emby-Token: __JELLYFIN_API_KEY__
+      Authorization: 'MediaBrowser Client="Prometheus JSON Exporter", Device="Prometheus", DeviceId="prometheus-json-exporter", Version="1.0.0", Token="__JELLYFIN_API_KEY__"'
     metrics:
       - name: streaming_jellyfin_movies
         path: '{ .TotalRecordCount }'
@@ -9,7 +9,7 @@ modules:
 
   jellyfin_series:
     headers:
-      X-Emby-Token: __JELLYFIN_API_KEY__
+      Authorization: 'MediaBrowser Client="Prometheus JSON Exporter", Device="Prometheus", DeviceId="prometheus-json-exporter", Version="1.0.0", Token="__JELLYFIN_API_KEY__"'
     metrics:
       - name: streaming_jellyfin_series
         path: '{ .TotalRecordCount }'
@@ -17,7 +17,7 @@ modules:
 
   jellyfin_users:
     headers:
-      X-Emby-Token: __JELLYFIN_API_KEY__
+      Authorization: 'MediaBrowser Client="Prometheus JSON Exporter", Device="Prometheus", DeviceId="prometheus-json-exporter", Version="1.0.0", Token="__JELLYFIN_API_KEY__"'
     metrics:
       - name: streaming_jellyfin_user
         type: object
@@ -31,7 +31,7 @@ modules:
 
   jellyfin_sessions:
     headers:
-      X-Emby-Token: __JELLYFIN_API_KEY__
+      Authorization: 'MediaBrowser Client="Prometheus JSON Exporter", Device="Prometheus", DeviceId="prometheus-json-exporter", Version="1.0.0", Token="__JELLYFIN_API_KEY__"'
     metrics:
       - name: streaming_jellyfin_session
         type: object
@@ -46,10 +46,11 @@ modules:
 
   jellyfin_active_users_daily:
     headers:
-      X-Emby-Token: __JELLYFIN_API_KEY__
+      Authorization: 'MediaBrowser Client="Prometheus JSON Exporter", Device="Prometheus", DeviceId="prometheus-json-exporter", Version="1.0.0", Token="__JELLYFIN_API_KEY__"'
       Content-Type: application/json
     body:
-      content: '{"CustomQueryString":"WITH RECURSIVE dates(ActivityDate) AS (SELECT date(\"now\", \"-29 days\", \"localtime\") UNION ALL SELECT date(ActivityDate, \"+1 day\") FROM dates WHERE ActivityDate < date(\"now\", \"localtime\")), users AS (SELECT DISTINCT UserId FROM PlaybackActivity WHERE DateCreated >= datetime(\"now\", \"-29 days\", \"localtime\")) SELECT dates.ActivityDate, users.UserId, CASE WHEN COUNT(PlaybackActivity.UserId) > 0 THEN 1 ELSE 0 END AS Active FROM dates CROSS JOIN users LEFT JOIN PlaybackActivity ON PlaybackActivity.UserId = users.UserId AND date(PlaybackActivity.DateCreated, \"localtime\") = dates.ActivityDate GROUP BY dates.ActivityDate, users.UserId ORDER BY dates.ActivityDate, users.UserId","ReplaceUserId":true}'
+      content: >-
+        {"CustomQueryString":"WITH RECURSIVE dates(ActivityDate) AS (SELECT date('now', '-29 days', 'localtime') UNION ALL SELECT date(ActivityDate, '+1 day') FROM dates WHERE ActivityDate < date('now', 'localtime')), users AS (SELECT DISTINCT UserId FROM PlaybackActivity WHERE DateCreated >= datetime('now', '-29 days', 'localtime')) SELECT dates.ActivityDate, users.UserId, CASE WHEN COUNT(PlaybackActivity.UserId) > 0 THEN 1 ELSE 0 END AS Active FROM dates CROSS JOIN users LEFT JOIN PlaybackActivity ON PlaybackActivity.UserId = users.UserId AND date(PlaybackActivity.DateCreated, 'localtime') = dates.ActivityDate GROUP BY dates.ActivityDate, users.UserId ORDER BY dates.ActivityDate, users.UserId","ReplaceUserId":true}
     metrics:
       - name: streaming_jellyfin_active_user_daily
         type: object
@@ -63,10 +64,11 @@ modules:
 
   jellyfin_watch_seconds_day:
     headers:
-      X-Emby-Token: __JELLYFIN_API_KEY__
+      Authorization: 'MediaBrowser Client="Prometheus JSON Exporter", Device="Prometheus", DeviceId="prometheus-json-exporter", Version="1.0.0", Token="__JELLYFIN_API_KEY__"'
       Content-Type: application/json
     body:
-      content: '{"CustomQueryString":"WITH RECURSIVE dates(ActivityDate) AS (SELECT date(\"now\", \"-29 days\", \"localtime\") UNION ALL SELECT date(ActivityDate, \"+1 day\") FROM dates WHERE ActivityDate < date(\"now\", \"localtime\")), users AS (SELECT DISTINCT UserId FROM PlaybackActivity WHERE DateCreated >= datetime(\"now\", \"-30 days\")) SELECT dates.ActivityDate, users.UserId, COALESCE(SUM(PlaybackActivity.PlayDuration), 0) AS WatchSeconds FROM dates CROSS JOIN users LEFT JOIN PlaybackActivity ON PlaybackActivity.UserId = users.UserId AND date(PlaybackActivity.DateCreated, \"localtime\") = dates.ActivityDate GROUP BY dates.ActivityDate, users.UserId ORDER BY dates.ActivityDate, users.UserId","ReplaceUserId":true}'
+      content: >-
+        {"CustomQueryString":"WITH RECURSIVE dates(ActivityDate) AS (SELECT date('now', '-29 days', 'localtime') UNION ALL SELECT date(ActivityDate, '+1 day') FROM dates WHERE ActivityDate < date('now', 'localtime')), users AS (SELECT DISTINCT UserId FROM PlaybackActivity WHERE DateCreated >= datetime('now', '-30 days')) SELECT dates.ActivityDate, users.UserId, COALESCE(SUM(PlaybackActivity.PlayDuration), 0) AS WatchSeconds FROM dates CROSS JOIN users LEFT JOIN PlaybackActivity ON PlaybackActivity.UserId = users.UserId AND date(PlaybackActivity.DateCreated, 'localtime') = dates.ActivityDate GROUP BY dates.ActivityDate, users.UserId ORDER BY dates.ActivityDate, users.UserId","ReplaceUserId":true}
     metrics:
       - name: streaming_jellyfin_watch_seconds_day
         type: object
@@ -80,10 +82,11 @@ modules:
 
   jellyfin_watch_seconds_week:
     headers:
-      X-Emby-Token: __JELLYFIN_API_KEY__
+      Authorization: 'MediaBrowser Client="Prometheus JSON Exporter", Device="Prometheus", DeviceId="prometheus-json-exporter", Version="1.0.0", Token="__JELLYFIN_API_KEY__"'
       Content-Type: application/json
     body:
-      content: '{"CustomQueryString":"WITH RECURSIVE weeks(ActivityDate) AS (SELECT date(\"now\", \"-364 days\", \"localtime\") UNION ALL SELECT date(ActivityDate, \"+7 days\") FROM weeks WHERE ActivityDate < date(\"now\", \"localtime\")), users AS (SELECT DISTINCT UserId FROM PlaybackActivity WHERE DateCreated >= datetime(\"now\", \"-1 year\")) SELECT strftime(\"%Y-W%W\", weeks.ActivityDate) AS ActivityWeek, users.UserId, COALESCE(SUM(PlaybackActivity.PlayDuration), 0) AS WatchSeconds FROM weeks CROSS JOIN users LEFT JOIN PlaybackActivity ON PlaybackActivity.UserId = users.UserId AND strftime(\"%Y-W%W\", PlaybackActivity.DateCreated, \"localtime\") = strftime(\"%Y-W%W\", weeks.ActivityDate) GROUP BY ActivityWeek, users.UserId ORDER BY ActivityWeek, users.UserId","ReplaceUserId":true}'
+      content: >-
+        {"CustomQueryString":"WITH RECURSIVE weeks(ActivityDate) AS (SELECT date('now', '-364 days', 'localtime') UNION ALL SELECT date(ActivityDate, '+7 days') FROM weeks WHERE ActivityDate < date('now', 'localtime')), users AS (SELECT DISTINCT UserId FROM PlaybackActivity WHERE DateCreated >= datetime('now', '-1 year')) SELECT strftime('%Y-W%W', weeks.ActivityDate) AS ActivityWeek, users.UserId, COALESCE(SUM(PlaybackActivity.PlayDuration), 0) AS WatchSeconds FROM weeks CROSS JOIN users LEFT JOIN PlaybackActivity ON PlaybackActivity.UserId = users.UserId AND strftime('%Y-W%W', PlaybackActivity.DateCreated, 'localtime') = strftime('%Y-W%W', weeks.ActivityDate) GROUP BY ActivityWeek, users.UserId ORDER BY ActivityWeek, users.UserId","ReplaceUserId":true}
     metrics:
       - name: streaming_jellyfin_watch_seconds_week
         type: object
@@ -97,10 +100,11 @@ modules:
 
   jellyfin_watch_seconds_month:
     headers:
-      X-Emby-Token: __JELLYFIN_API_KEY__
+      Authorization: 'MediaBrowser Client="Prometheus JSON Exporter", Device="Prometheus", DeviceId="prometheus-json-exporter", Version="1.0.0", Token="__JELLYFIN_API_KEY__"'
       Content-Type: application/json
     body:
-      content: '{"CustomQueryString":"WITH RECURSIVE months(ActivityDate) AS (SELECT date(\"now\", \"start of month\", \"-11 months\", \"localtime\") UNION ALL SELECT date(ActivityDate, \"+1 month\") FROM months WHERE ActivityDate < date(\"now\", \"start of month\", \"localtime\")), users AS (SELECT DISTINCT UserId FROM PlaybackActivity WHERE DateCreated >= datetime(\"now\", \"-1 year\")) SELECT strftime(\"%Y-%m\", months.ActivityDate) AS ActivityMonth, users.UserId, COALESCE(SUM(PlaybackActivity.PlayDuration), 0) AS WatchSeconds FROM months CROSS JOIN users LEFT JOIN PlaybackActivity ON PlaybackActivity.UserId = users.UserId AND strftime(\"%Y-%m\", PlaybackActivity.DateCreated, \"localtime\") = strftime(\"%Y-%m\", months.ActivityDate) GROUP BY ActivityMonth, users.UserId ORDER BY ActivityMonth, users.UserId","ReplaceUserId":true}'
+      content: >-
+        {"CustomQueryString":"WITH RECURSIVE months(ActivityDate) AS (SELECT date('now', 'start of month', '-11 months', 'localtime') UNION ALL SELECT date(ActivityDate, '+1 month') FROM months WHERE ActivityDate < date('now', 'start of month', 'localtime')), users AS (SELECT DISTINCT UserId FROM PlaybackActivity WHERE DateCreated >= datetime('now', '-1 year')) SELECT strftime('%Y-%m', months.ActivityDate) AS ActivityMonth, users.UserId, COALESCE(SUM(PlaybackActivity.PlayDuration), 0) AS WatchSeconds FROM months CROSS JOIN users LEFT JOIN PlaybackActivity ON PlaybackActivity.UserId = users.UserId AND strftime('%Y-%m', PlaybackActivity.DateCreated, 'localtime') = strftime('%Y-%m', months.ActivityDate) GROUP BY ActivityMonth, users.UserId ORDER BY ActivityMonth, users.UserId","ReplaceUserId":true}
     metrics:
       - name: streaming_jellyfin_watch_seconds_month
         type: object
@@ -114,10 +118,11 @@ modules:
 
   jellyfin_average_session_seconds:
     headers:
-      X-Emby-Token: __JELLYFIN_API_KEY__
+      Authorization: 'MediaBrowser Client="Prometheus JSON Exporter", Device="Prometheus", DeviceId="prometheus-json-exporter", Version="1.0.0", Token="__JELLYFIN_API_KEY__"'
       Content-Type: application/json
     body:
-      content: '{"CustomQueryString":"SELECT UserId, AVG(PlayDuration) AS AverageSeconds FROM PlaybackActivity WHERE DateCreated >= datetime(\"now\", \"-30 days\") GROUP BY UserId ORDER BY UserId","ReplaceUserId":true}'
+      content: >-
+        {"CustomQueryString":"SELECT UserId, AVG(PlayDuration) AS AverageSeconds FROM PlaybackActivity WHERE DateCreated >= datetime('now', '-30 days') GROUP BY UserId ORDER BY UserId","ReplaceUserId":true}
     metrics:
       - name: streaming_jellyfin_average_session_seconds
         type: object
@@ -130,10 +135,11 @@ modules:
 
   jellyfin_watch_seconds_current_month:
     headers:
-      X-Emby-Token: __JELLYFIN_API_KEY__
+      Authorization: 'MediaBrowser Client="Prometheus JSON Exporter", Device="Prometheus", DeviceId="prometheus-json-exporter", Version="1.0.0", Token="__JELLYFIN_API_KEY__"'
       Content-Type: application/json
     body:
-      content: '{"CustomQueryString":"SELECT COALESCE(SUM(PlayDuration), 0) AS WatchSeconds FROM PlaybackActivity WHERE strftime(\"%Y-%m\", DateCreated) = strftime(\"%Y-%m\", \"now\", \"localtime\")","ReplaceUserId":true}'
+      content: >-
+        {"CustomQueryString":"SELECT COALESCE(SUM(PlayDuration), 0) AS WatchSeconds FROM PlaybackActivity WHERE strftime('%Y-%m', DateCreated) = strftime('%Y-%m', 'now', 'localtime')","ReplaceUserId":true}
     metrics:
       - name: streaming_jellyfin_watch_seconds_current_month
         path: '{ .results[0][0] }'
