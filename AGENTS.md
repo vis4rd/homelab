@@ -36,3 +36,14 @@ Store each service's configuration under its service directory within the stack:
 - Incorrect: `<stack>/config/<service>/`
 
 Keep configuration files and bind-mount paths consistent with this layout when adding or moving services.
+
+## Docker Image Version Pinning
+
+Apply when selecting or updating Docker image tags for services in the Compose configuration.
+
+Pin the version of each Docker image to a specific tag or digest to ensure reproducible builds and deployments.
+
+- Prefer: `image: myapp:1.0.0`
+- Avoid: `image: myapp:latest`
+
+Best Approach: prefer pinning major and minor versions (e.g., `1.2`) even if a patch version tag (e.g., `1.2.3`) also exists. This allows for automatic patch updates while still preventing unexpected changes that possible require config changes or migrations.
