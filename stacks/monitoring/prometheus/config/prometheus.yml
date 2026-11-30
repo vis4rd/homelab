@@ -90,6 +90,7 @@ scrape_configs:
         replacement: json-exporter:7979
 
   - job_name: jellyfin-json-exporter-active-users
+    scrape_interval: 5m
     metrics_path: /probe
     params:
       module: [jellyfin_active_users_daily]
@@ -104,6 +105,7 @@ scrape_configs:
         replacement: json-exporter:7979
 
   - job_name: jellyfin-json-exporter-watch-day
+    scrape_interval: 30m
     metrics_path: /probe
     params:
       module: [jellyfin_watch_seconds_day]
@@ -118,6 +120,7 @@ scrape_configs:
         replacement: json-exporter:7979
 
   - job_name: jellyfin-json-exporter-watch-week
+    scrape_interval: 30m
     metrics_path: /probe
     params:
       module: [jellyfin_watch_seconds_week]
@@ -132,23 +135,10 @@ scrape_configs:
         replacement: json-exporter:7979
 
   - job_name: jellyfin-json-exporter-watch-month
+    scrape_interval: 30m
     metrics_path: /probe
     params:
       module: [jellyfin_watch_seconds_month]
-    static_configs:
-      - targets: [http://jellyfin:8096/user_usage_stats/submit_custom_query]
-    relabel_configs:
-      - source_labels: [__address__]
-        target_label: __param_target
-      - source_labels: [__param_target]
-        target_label: instance
-      - target_label: __address__
-        replacement: json-exporter:7979
-
-  - job_name: jellyfin-json-exporter-average-session
-    metrics_path: /probe
-    params:
-      module: [jellyfin_average_session_seconds]
     static_configs:
       - targets: [http://jellyfin:8096/user_usage_stats/submit_custom_query]
     relabel_configs:

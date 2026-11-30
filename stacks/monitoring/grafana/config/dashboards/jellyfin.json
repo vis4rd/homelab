@@ -41,6 +41,12 @@
             "id": "timeseries",
             "name": "Time series",
             "version": ""
+        },
+        {
+            "type": "panel",
+            "id": "barchart",
+            "name": "Bar chart",
+            "version": ""
         }
     ],
     "annotations": {
@@ -1168,12 +1174,488 @@
             "type": "stat"
         },
         {
-            "collapsed": false,
+            "collapsed": true,
             "gridPos": {
                 "h": 1,
                 "w": 24,
                 "x": 0,
                 "y": 14
+            },
+            "id": 109,
+            "title": "Old",
+            "type": "row",
+            "panels": [
+                {
+                    "id": 50,
+                    "type": "stat",
+                    "title": "Usenet downloaded last 30 days",
+                    "gridPos": {
+                        "h": 4,
+                        "w": 6,
+                        "x": 0,
+                        "y": 15
+                    },
+                    "datasource": {
+                        "type": "prometheus",
+                        "uid": "prometheus"
+                    },
+                    "targets": [
+                        {
+                            "expr": "increase(sabnzbd_downloaded_bytes[30d]) / 1000000000",
+                            "refId": "A",
+                            "instant": true
+                        }
+                    ],
+                    "fieldConfig": {
+                        "defaults": {
+                            "unit": "decgbytes"
+                        },
+                        "overrides": []
+                    }
+                },
+                {
+                    "id": 51,
+                    "type": "stat",
+                    "title": "Total watchtime this month",
+                    "gridPos": {
+                        "h": 4,
+                        "w": 6,
+                        "x": 6,
+                        "y": 15
+                    },
+                    "datasource": {
+                        "type": "prometheus",
+                        "uid": "prometheus"
+                    },
+                    "targets": [
+                        {
+                            "expr": "streaming_jellyfin_watch_seconds_current_month",
+                            "refId": "A",
+                            "instant": true
+                        }
+                    ],
+                    "fieldConfig": {
+                        "defaults": {
+                            "unit": "s"
+                        },
+                        "overrides": []
+                    }
+                },
+                {
+                    "id": 52,
+                    "type": "barchart",
+                    "title": "Distinct users per day",
+                    "gridPos": {
+                        "h": 8,
+                        "w": 12,
+                        "x": 0,
+                        "y": 19
+                    },
+                    "datasource": {
+                        "type": "prometheus",
+                        "uid": "prometheus"
+                    },
+                    "targets": [
+                        {
+                            "expr": "max by (date, username) (last_over_time(streaming_jellyfin_active_user_daily_active[6h]))",
+                            "format": "table",
+                            "instant": true,
+                            "refId": "A"
+                        }
+                    ],
+                    "transformations": [
+                        {
+                            "id": "labelsToFields",
+                            "options": {
+                                "mode": "columns",
+                                "valueLabel": "username"
+                            }
+                        },
+                        {
+                            "id": "convertFieldType",
+                            "options": {
+                                "conversions": [
+                                    {
+                                        "dateFormat": "YYYY-MM-DD",
+                                        "destinationType": "time",
+                                        "targetField": "date"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "filterByValue",
+                            "options": {
+                                "filters": [
+                                    {
+                                        "config": {
+                                            "id": "between",
+                                            "options": {
+                                                "from": "$__from",
+                                                "inclusive": true,
+                                                "to": "$__to"
+                                            }
+                                        },
+                                        "fieldName": "date"
+                                    }
+                                ],
+                                "match": "all",
+                                "type": "include"
+                            }
+                        },
+                        {
+                            "id": "groupingToMatrix",
+                            "options": {
+                                "columnField": "username",
+                                "rowField": "date",
+                                "valueField": "Value"
+                            }
+                        }
+                    ],
+                    "options": {
+                        "xAxis": {
+                            "mode": "series"
+                        },
+                        "xTickLabelRotation": 90,
+                        "orientation": "vertical",
+                        "showValue": "never",
+                        "stacking": "normal",
+                        "groupWidth": 0.8,
+                        "barWidth": 0.8,
+                        "tooltip": {
+                            "mode": "single",
+                            "sort": "none"
+                        },
+                        "legend": {
+                            "showLegend": true,
+                            "displayMode": "list",
+                            "placement": "bottom"
+                        }
+                    },
+                    "fieldConfig": {
+                        "defaults": {
+                            "unit": "short",
+                            "decimals": 0,
+                            "min": 0,
+                            "color": {
+                                "mode": "palette-classic"
+                            }
+                        },
+                        "overrides": []
+                    }
+                },
+                {
+                    "id": 53,
+                    "type": "barchart",
+                    "title": "Daily watchtime per user",
+                    "gridPos": {
+                        "h": 8,
+                        "w": 12,
+                        "x": 12,
+                        "y": 19
+                    },
+                    "datasource": {
+                        "type": "prometheus",
+                        "uid": "prometheus"
+                    },
+                    "targets": [
+                        {
+                            "expr": "sum by (date, username) (last_over_time(streaming_jellyfin_watch_seconds_day_seconds[6h]))",
+                            "format": "table",
+                            "instant": true,
+                            "refId": "A"
+                        }
+                    ],
+                    "transformations": [
+                        {
+                            "id": "labelsToFields",
+                            "options": {
+                                "mode": "columns",
+                                "valueLabel": "username"
+                            }
+                        },
+                        {
+                            "id": "convertFieldType",
+                            "options": {
+                                "conversions": [
+                                    {
+                                        "dateFormat": "YYYY-MM-DD",
+                                        "destinationType": "time",
+                                        "targetField": "date"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "filterByValue",
+                            "options": {
+                                "filters": [
+                                    {
+                                        "config": {
+                                            "id": "between",
+                                            "options": {
+                                                "from": "$__from",
+                                                "inclusive": true,
+                                                "to": "$__to"
+                                            }
+                                        },
+                                        "fieldName": "date"
+                                    }
+                                ],
+                                "match": "all",
+                                "type": "include"
+                            }
+                        },
+                        {
+                            "id": "groupingToMatrix",
+                            "options": {
+                                "columnField": "username",
+                                "rowField": "date",
+                                "valueField": "Value"
+                            }
+                        }
+                    ],
+                    "options": {
+                        "xAxis": {
+                            "mode": "series"
+                        },
+                        "xTickLabelRotation": 90,
+                        "orientation": "vertical",
+                        "showValue": "never",
+                        "stacking": "normal",
+                        "groupWidth": 0.8,
+                        "barWidth": 0.8,
+                        "tooltip": {
+                            "mode": "single",
+                            "sort": "none"
+                        },
+                        "legend": {
+                            "showLegend": true,
+                            "displayMode": "list",
+                            "placement": "bottom"
+                        }
+                    },
+                    "fieldConfig": {
+                        "defaults": {
+                            "unit": "s",
+                            "color": {
+                                "mode": "palette-classic"
+                            }
+                        },
+                        "overrides": []
+                    }
+                },
+                {
+                    "id": 54,
+                    "type": "barchart",
+                    "title": "Weekly watchtime per user",
+                    "gridPos": {
+                        "h": 8,
+                        "w": 12,
+                        "x": 0,
+                        "y": 27
+                    },
+                    "datasource": {
+                        "type": "prometheus",
+                        "uid": "prometheus"
+                    },
+                    "targets": [
+                        {
+                            "expr": "sum by (period, period_start, username) (last_over_time(streaming_jellyfin_watch_seconds_week_seconds[6h]))",
+                            "format": "table",
+                            "instant": true,
+                            "refId": "A"
+                        }
+                    ],
+                    "transformations": [
+                        {
+                            "id": "labelsToFields",
+                            "options": {
+                                "mode": "columns",
+                                "valueLabel": "username"
+                            }
+                        },
+                        {
+                            "id": "convertFieldType",
+                            "options": {
+                                "conversions": [
+                                    {
+                                        "dateFormat": "YYYY-MM-DD",
+                                        "destinationType": "time",
+                                        "targetField": "period_start"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "filterByValue",
+                            "options": {
+                                "filters": [
+                                    {
+                                        "config": {
+                                            "id": "between",
+                                            "options": {
+                                                "from": "$__from",
+                                                "inclusive": true,
+                                                "to": "$__to"
+                                            }
+                                        },
+                                        "fieldName": "period_start"
+                                    }
+                                ],
+                                "match": "all",
+                                "type": "include"
+                            }
+                        },
+                        {
+                            "id": "groupingToMatrix",
+                            "options": {
+                                "columnField": "username",
+                                "rowField": "period",
+                                "valueField": "Value"
+                            }
+                        }
+                    ],
+                    "options": {
+                        "xAxis": {
+                            "mode": "series"
+                        },
+                        "xTickLabelRotation": 90,
+                        "orientation": "vertical",
+                        "showValue": "never",
+                        "stacking": "normal",
+                        "groupWidth": 0.8,
+                        "barWidth": 0.8,
+                        "tooltip": {
+                            "mode": "single",
+                            "sort": "none"
+                        },
+                        "legend": {
+                            "showLegend": true,
+                            "displayMode": "list",
+                            "placement": "bottom"
+                        }
+                    },
+                    "fieldConfig": {
+                        "defaults": {
+                            "unit": "s",
+                            "color": {
+                                "mode": "palette-classic"
+                            }
+                        },
+                        "overrides": []
+                    }
+                },
+                {
+                    "id": 55,
+                    "type": "barchart",
+                    "title": "Monthly watchtime per user",
+                    "gridPos": {
+                        "h": 8,
+                        "w": 12,
+                        "x": 12,
+                        "y": 27
+                    },
+                    "datasource": {
+                        "type": "prometheus",
+                        "uid": "prometheus"
+                    },
+                    "targets": [
+                        {
+                            "expr": "sum by (period, period_start, username) (last_over_time(streaming_jellyfin_watch_seconds_month_seconds[6h]))",
+                            "format": "table",
+                            "instant": true,
+                            "refId": "A"
+                        }
+                    ],
+                    "transformations": [
+                        {
+                            "id": "labelsToFields",
+                            "options": {
+                                "mode": "columns",
+                                "valueLabel": "username"
+                            }
+                        },
+                        {
+                            "id": "convertFieldType",
+                            "options": {
+                                "conversions": [
+                                    {
+                                        "dateFormat": "YYYY-MM-DD",
+                                        "destinationType": "time",
+                                        "targetField": "period_start"
+                                    }
+                                ]
+                            }
+                        },
+                        {
+                            "id": "filterByValue",
+                            "options": {
+                                "filters": [
+                                    {
+                                        "config": {
+                                            "id": "between",
+                                            "options": {
+                                                "from": "$__from",
+                                                "inclusive": true,
+                                                "to": "$__to"
+                                            }
+                                        },
+                                        "fieldName": "period_start"
+                                    }
+                                ],
+                                "match": "all",
+                                "type": "include"
+                            }
+                        },
+                        {
+                            "id": "groupingToMatrix",
+                            "options": {
+                                "columnField": "username",
+                                "rowField": "period",
+                                "valueField": "Value"
+                            }
+                        }
+                    ],
+                    "options": {
+                        "xAxis": {
+                            "mode": "series"
+                        },
+                        "xTickLabelRotation": 90,
+                        "orientation": "vertical",
+                        "showValue": "never",
+                        "stacking": "normal",
+                        "groupWidth": 0.8,
+                        "barWidth": 0.8,
+                        "tooltip": {
+                            "mode": "single",
+                            "sort": "none"
+                        },
+                        "legend": {
+                            "showLegend": true,
+                            "displayMode": "list",
+                            "placement": "bottom"
+                        }
+                    },
+                    "fieldConfig": {
+                        "defaults": {
+                            "unit": "s",
+                            "color": {
+                                "mode": "palette-classic"
+                            }
+                        },
+                        "overrides": []
+                    }
+                }
+            ]
+        },
+        {
+            "collapsed": false,
+            "gridPos": {
+                "h": 1,
+                "w": 24,
+                "x": 0,
+                "y": 36
             },
             "id": 102,
             "title": "Now Playing",
@@ -1232,7 +1714,7 @@
                 "h": 8,
                 "w": 24,
                 "x": 0,
-                "y": 13
+                "y": 37
             },
             "id": 10,
             "options": {
@@ -1354,7 +1836,7 @@
                 "h": 1,
                 "w": 24,
                 "x": 0,
-                "y": 26
+                "y": 48
             },
             "id": 103,
             "title": "Users",
@@ -1477,7 +1959,7 @@
                 "h": 7,
                 "w": 12,
                 "x": 0,
-                "y": 27
+                "y": 49
             },
             "id": 12,
             "options": {
@@ -1598,7 +2080,7 @@
                 "h": 7,
                 "w": 12,
                 "x": 12,
-                "y": 27
+                "y": 49
             },
             "id": 13,
             "options": {
@@ -1665,7 +2147,7 @@
                 "h": 1,
                 "w": 24,
                 "x": 0,
-                "y": 34
+                "y": 56
             },
             "id": 104,
             "title": "Transcoding",
@@ -1781,7 +2263,7 @@
                         "h": 5,
                         "w": 24,
                         "x": 0,
-                        "y": 35
+                        "y": 57
                     },
                     "id": 14,
                     "options": {
@@ -1938,7 +2420,7 @@
                         "h": 5,
                         "w": 12,
                         "x": 0,
-                        "y": 40
+                        "y": 62
                     },
                     "id": 16,
                     "options": {
@@ -2047,7 +2529,7 @@
                         "h": 5,
                         "w": 12,
                         "x": 12,
-                        "y": 40
+                        "y": 62
                     },
                     "id": 15,
                     "options": {
@@ -2088,7 +2570,7 @@
                 "h": 1,
                 "w": 24,
                 "x": 0,
-                "y": 35
+                "y": 57
             },
             "id": 105,
             "title": "Activity",
@@ -2169,7 +2651,7 @@
                         "h": 8,
                         "w": 24,
                         "x": 0,
-                        "y": 36
+                        "y": 58
                     },
                     "id": 17,
                     "options": {
@@ -2270,7 +2752,7 @@
                 "h": 1,
                 "w": 24,
                 "x": 0,
-                "y": 36
+                "y": 58
             },
             "id": 106,
             "title": "Storage",
@@ -2304,7 +2786,7 @@
                         "h": 4,
                         "w": 24,
                         "x": 0,
-                        "y": 37
+                        "y": 59
                     },
                     "id": 24,
                     "options": {
@@ -2378,7 +2860,7 @@
                         "h": 8,
                         "w": 12,
                         "x": 0,
-                        "y": 41
+                        "y": 63
                     },
                     "id": 18,
                     "options": {
@@ -2514,7 +2996,7 @@
                         "h": 8,
                         "w": 12,
                         "x": 12,
-                        "y": 41
+                        "y": 63
                     },
                     "id": 19,
                     "options": {
@@ -2697,7 +3179,7 @@
                         "h": 8,
                         "w": 24,
                         "x": 0,
-                        "y": 49
+                        "y": 71
                     },
                     "id": 20,
                     "options": {
@@ -2747,7 +3229,7 @@
                 "h": 1,
                 "w": 24,
                 "x": 0,
-                "y": 37
+                "y": 59
             },
             "id": 107,
             "title": "Scheduled Tasks",
@@ -2893,7 +3375,7 @@
                         "h": 10,
                         "w": 24,
                         "x": 0,
-                        "y": 38
+                        "y": 60
                     },
                     "id": 21,
                     "options": {
@@ -3011,7 +3493,7 @@
                 "h": 1,
                 "w": 24,
                 "x": 0,
-                "y": 38
+                "y": 60
             },
             "id": 108,
             "title": "Scrape Performance",
@@ -3071,7 +3553,7 @@
                 "h": 7,
                 "w": 12,
                 "x": 0,
-                "y": 39
+                "y": 61
             },
             "id": 22,
             "options": {
@@ -3148,7 +3630,7 @@
                 "h": 7,
                 "w": 12,
                 "x": 12,
-                "y": 39
+                "y": 61
             },
             "id": 23,
             "options": {
