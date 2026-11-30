@@ -20,12 +20,6 @@
         },
         {
             "type": "panel",
-            "id": "bargauge",
-            "name": "Bar gauge",
-            "version": ""
-        },
-        {
-            "type": "panel",
             "id": "state-timeline",
             "name": "State timeline",
             "version": ""
@@ -124,8 +118,8 @@
                 "overrides": []
             },
             "gridPos": {
-                "h": 4,
-                "w": 3,
+                "h": 3,
+                "w": 4,
                 "x": 0,
                 "y": 1
             },
@@ -164,6 +158,386 @@
             },
             "fieldConfig": {
                 "defaults": {
+                    "mappings": [
+                        {
+                            "options": {
+                                "0": {
+                                    "color": "red",
+                                    "text": "Down"
+                                },
+                                "1": {
+                                    "color": "green",
+                                    "text": "Up"
+                                }
+                            },
+                            "type": "value"
+                        }
+                    ],
+                    "thresholds": {
+                        "mode": "absolute",
+                        "steps": [
+                            {
+                                "color": "red",
+                                "value": null
+                            },
+                            {
+                                "color": "green",
+                                "value": 1
+                            }
+                        ]
+                    },
+                    "color": {
+                        "mode": "thresholds"
+                    }
+                },
+                "overrides": []
+            },
+            "gridPos": {
+                "h": 3,
+                "w": 4,
+                "x": 4,
+                "y": 1
+            },
+            "id": 60,
+            "options": {
+                "colorMode": "background",
+                "graphMode": "none",
+                "justifyMode": "center",
+                "reduceOptions": {
+                    "calcs": [
+                        "lastNotNull"
+                    ],
+                    "fields": "",
+                    "values": false
+                },
+                "textMode": "value"
+            },
+            "targets": [
+                {
+                    "datasource": {
+                        "type": "prometheus",
+                        "uid": "prometheus"
+                    },
+                    "expr": "up{job=\"sonarr-json-exporter\"}",
+                    "instant": true,
+                    "legendFormat": "",
+                    "refId": "A"
+                }
+            ],
+            "title": "Sonarr Status",
+            "type": "stat"
+        },
+        {
+            "datasource": {
+                "type": "prometheus",
+                "uid": "prometheus"
+            },
+            "fieldConfig": {
+                "defaults": {
+                    "mappings": [
+                        {
+                            "options": {
+                                "0": {
+                                    "color": "red",
+                                    "text": "Down"
+                                },
+                                "1": {
+                                    "color": "green",
+                                    "text": "Up"
+                                }
+                            },
+                            "type": "value"
+                        }
+                    ],
+                    "thresholds": {
+                        "mode": "absolute",
+                        "steps": [
+                            {
+                                "color": "red",
+                                "value": null
+                            },
+                            {
+                                "color": "green",
+                                "value": 1
+                            }
+                        ]
+                    },
+                    "color": {
+                        "mode": "thresholds"
+                    }
+                },
+                "overrides": []
+            },
+            "gridPos": {
+                "h": 3,
+                "w": 4,
+                "x": 8,
+                "y": 1
+            },
+            "id": 62,
+            "options": {
+                "colorMode": "background",
+                "graphMode": "none",
+                "justifyMode": "center",
+                "reduceOptions": {
+                    "calcs": [
+                        "lastNotNull"
+                    ],
+                    "fields": "",
+                    "values": false
+                },
+                "textMode": "value"
+            },
+            "targets": [
+                {
+                    "datasource": {
+                        "type": "prometheus",
+                        "uid": "prometheus"
+                    },
+                    "expr": "up{job=\"radarr-json-exporter\"}",
+                    "instant": true,
+                    "legendFormat": "",
+                    "refId": "A"
+                }
+            ],
+            "title": "Radarr Status",
+            "type": "stat"
+        },
+        {
+            "datasource": {
+                "type": "prometheus",
+                "uid": "prometheus"
+            },
+            "fieldConfig": {
+                "defaults": {
+                    "mappings": [
+                        {
+                            "options": {
+                                "0": {
+                                    "color": "red",
+                                    "text": "Down"
+                                },
+                                "1": {
+                                    "color": "green",
+                                    "text": "Up"
+                                }
+                            },
+                            "type": "value"
+                        }
+                    ],
+                    "thresholds": {
+                        "mode": "absolute",
+                        "steps": [
+                            {
+                                "color": "red",
+                                "value": null
+                            },
+                            {
+                                "color": "green",
+                                "value": 1
+                            }
+                        ]
+                    },
+                    "color": {
+                        "mode": "thresholds"
+                    }
+                },
+                "overrides": []
+            },
+            "gridPos": {
+                "h": 3,
+                "w": 4,
+                "x": 12,
+                "y": 1
+            },
+            "id": 64,
+            "options": {
+                "colorMode": "background",
+                "graphMode": "none",
+                "justifyMode": "center",
+                "reduceOptions": {
+                    "calcs": [
+                        "lastNotNull"
+                    ],
+                    "fields": "",
+                    "values": false
+                },
+                "textMode": "value"
+            },
+            "targets": [
+                {
+                    "datasource": {
+                        "type": "prometheus",
+                        "uid": "prometheus"
+                    },
+                    "expr": "up{job=\"prowlarr-json-exporter\"}",
+                    "instant": true,
+                    "legendFormat": "",
+                    "refId": "A"
+                }
+            ],
+            "title": "Prowlarr Status",
+            "type": "stat"
+        },
+        {
+            "datasource": {
+                "type": "prometheus",
+                "uid": "prometheus"
+            },
+            "fieldConfig": {
+                "defaults": {
+                    "mappings": [
+                        {
+                            "options": {
+                                "0": {
+                                    "color": "red",
+                                    "text": "Down"
+                                },
+                                "1": {
+                                    "color": "green",
+                                    "text": "Up"
+                                }
+                            },
+                            "type": "value"
+                        }
+                    ],
+                    "thresholds": {
+                        "mode": "absolute",
+                        "steps": [
+                            {
+                                "color": "red",
+                                "value": null
+                            },
+                            {
+                                "color": "green",
+                                "value": 1
+                            }
+                        ]
+                    },
+                    "color": {
+                        "mode": "thresholds"
+                    }
+                },
+                "overrides": []
+            },
+            "gridPos": {
+                "h": 3,
+                "w": 4,
+                "x": 16,
+                "y": 1
+            },
+            "id": 66,
+            "options": {
+                "colorMode": "background",
+                "graphMode": "none",
+                "justifyMode": "center",
+                "reduceOptions": {
+                    "calcs": [
+                        "lastNotNull"
+                    ],
+                    "fields": "",
+                    "values": false
+                },
+                "textMode": "value"
+            },
+            "targets": [
+                {
+                    "datasource": {
+                        "type": "prometheus",
+                        "uid": "prometheus"
+                    },
+                    "expr": "sabnzbd_status",
+                    "instant": true,
+                    "legendFormat": "",
+                    "refId": "A"
+                }
+            ],
+            "title": "SABnzbd Status",
+            "type": "stat"
+        },
+        {
+            "datasource": {
+                "type": "prometheus",
+                "uid": "prometheus"
+            },
+            "fieldConfig": {
+                "defaults": {
+                    "mappings": [
+                        {
+                            "options": {
+                                "0": {
+                                    "color": "red",
+                                    "text": "Down"
+                                },
+                                "1": {
+                                    "color": "green",
+                                    "text": "Up"
+                                }
+                            },
+                            "type": "value"
+                        }
+                    ],
+                    "thresholds": {
+                        "mode": "absolute",
+                        "steps": [
+                            {
+                                "color": "red",
+                                "value": null
+                            },
+                            {
+                                "color": "green",
+                                "value": 1
+                            }
+                        ]
+                    },
+                    "color": {
+                        "mode": "thresholds"
+                    }
+                },
+                "overrides": []
+            },
+            "gridPos": {
+                "h": 3,
+                "w": 4,
+                "x": 20,
+                "y": 1
+            },
+            "id": 68,
+            "options": {
+                "colorMode": "background",
+                "graphMode": "none",
+                "justifyMode": "center",
+                "reduceOptions": {
+                    "calcs": [
+                        "lastNotNull"
+                    ],
+                    "fields": "",
+                    "values": false
+                },
+                "textMode": "value"
+            },
+            "targets": [
+                {
+                    "datasource": {
+                        "type": "prometheus",
+                        "uid": "prometheus"
+                    },
+                    "expr": "up{job=\"seerr-json-exporter\"}",
+                    "instant": true,
+                    "legendFormat": "",
+                    "refId": "A"
+                }
+            ],
+            "title": "Seerr Status",
+            "type": "stat"
+        },
+        {
+            "datasource": {
+                "type": "prometheus",
+                "uid": "prometheus"
+            },
+            "fieldConfig": {
+                "defaults": {
                     "color": {
                         "mode": "fixed",
                         "fixedColor": "text"
@@ -181,10 +555,10 @@
                 "overrides": []
             },
             "gridPos": {
-                "h": 4,
-                "w": 7,
-                "x": 3,
-                "y": 1
+                "h": 3,
+                "w": 4,
+                "x": 0,
+                "y": 4
             },
             "id": 2,
             "options": {
@@ -212,7 +586,7 @@
                     "refId": "A"
                 }
             ],
-            "title": "Server",
+            "title": "Jellyfin Server",
             "type": "stat"
         },
         {
@@ -222,49 +596,31 @@
             },
             "fieldConfig": {
                 "defaults": {
-                    "mappings": [
-                        {
-                            "options": {
-                                "0": {
-                                    "color": "green",
-                                    "text": "No"
-                                },
-                                "1": {
-                                    "color": "orange",
-                                    "text": "Yes"
-                                }
-                            },
-                            "type": "value"
-                        }
-                    ],
+                    "color": {
+                        "mode": "fixed",
+                        "fixedColor": "text"
+                    },
                     "thresholds": {
                         "mode": "absolute",
                         "steps": [
                             {
                                 "color": "green",
                                 "value": null
-                            },
-                            {
-                                "color": "orange",
-                                "value": 1
                             }
                         ]
-                    },
-                    "color": {
-                        "mode": "thresholds"
                     }
                 },
                 "overrides": []
             },
             "gridPos": {
-                "h": 4,
-                "w": 3,
-                "x": 10,
-                "y": 1
+                "h": 3,
+                "w": 4,
+                "x": 4,
+                "y": 4
             },
-            "id": 3,
+            "id": 61,
             "options": {
-                "colorMode": "background",
+                "colorMode": "none",
                 "graphMode": "none",
                 "justifyMode": "center",
                 "reduceOptions": {
@@ -274,7 +630,7 @@
                     "fields": "",
                     "values": false
                 },
-                "textMode": "value"
+                "textMode": "name"
             },
             "targets": [
                 {
@@ -282,12 +638,245 @@
                         "type": "prometheus",
                         "uid": "prometheus"
                     },
-                    "expr": "jellyfin_system_pending_restart{instance=~\"$instance\"}",
-                    "legendFormat": "",
+                    "expr": "streaming_sonarr_info",
+                    "instant": true,
+                    "legendFormat": "{{instance_name}} ({{version}})",
                     "refId": "A"
                 }
             ],
-            "title": "Pending Restart",
+            "title": "Sonarr Server",
+            "type": "stat"
+        },
+        {
+            "datasource": {
+                "type": "prometheus",
+                "uid": "prometheus"
+            },
+            "fieldConfig": {
+                "defaults": {
+                    "color": {
+                        "mode": "fixed",
+                        "fixedColor": "text"
+                    },
+                    "thresholds": {
+                        "mode": "absolute",
+                        "steps": [
+                            {
+                                "color": "green",
+                                "value": null
+                            }
+                        ]
+                    }
+                },
+                "overrides": []
+            },
+            "gridPos": {
+                "h": 3,
+                "w": 4,
+                "x": 8,
+                "y": 4
+            },
+            "id": 63,
+            "options": {
+                "colorMode": "none",
+                "graphMode": "none",
+                "justifyMode": "center",
+                "reduceOptions": {
+                    "calcs": [
+                        "lastNotNull"
+                    ],
+                    "fields": "",
+                    "values": false
+                },
+                "textMode": "name"
+            },
+            "targets": [
+                {
+                    "datasource": {
+                        "type": "prometheus",
+                        "uid": "prometheus"
+                    },
+                    "expr": "streaming_radarr_info",
+                    "instant": true,
+                    "legendFormat": "{{instance_name}} ({{version}})",
+                    "refId": "A"
+                }
+            ],
+            "title": "Radarr Server",
+            "type": "stat"
+        },
+        {
+            "datasource": {
+                "type": "prometheus",
+                "uid": "prometheus"
+            },
+            "fieldConfig": {
+                "defaults": {
+                    "color": {
+                        "mode": "fixed",
+                        "fixedColor": "text"
+                    },
+                    "thresholds": {
+                        "mode": "absolute",
+                        "steps": [
+                            {
+                                "color": "green",
+                                "value": null
+                            }
+                        ]
+                    }
+                },
+                "overrides": []
+            },
+            "gridPos": {
+                "h": 3,
+                "w": 4,
+                "x": 12,
+                "y": 4
+            },
+            "id": 65,
+            "options": {
+                "colorMode": "none",
+                "graphMode": "none",
+                "justifyMode": "center",
+                "reduceOptions": {
+                    "calcs": [
+                        "lastNotNull"
+                    ],
+                    "fields": "",
+                    "values": false
+                },
+                "textMode": "name"
+            },
+            "targets": [
+                {
+                    "datasource": {
+                        "type": "prometheus",
+                        "uid": "prometheus"
+                    },
+                    "expr": "streaming_prowlarr_info",
+                    "instant": true,
+                    "legendFormat": "{{instance_name}} ({{version}})",
+                    "refId": "A"
+                }
+            ],
+            "title": "Prowlarr Server",
+            "type": "stat"
+        },
+        {
+            "datasource": {
+                "type": "prometheus",
+                "uid": "prometheus"
+            },
+            "fieldConfig": {
+                "defaults": {
+                    "color": {
+                        "mode": "fixed",
+                        "fixedColor": "text"
+                    },
+                    "thresholds": {
+                        "mode": "absolute",
+                        "steps": [
+                            {
+                                "color": "green",
+                                "value": null
+                            }
+                        ]
+                    }
+                },
+                "overrides": []
+            },
+            "gridPos": {
+                "h": 3,
+                "w": 4,
+                "x": 16,
+                "y": 4
+            },
+            "id": 67,
+            "options": {
+                "colorMode": "none",
+                "graphMode": "none",
+                "justifyMode": "center",
+                "reduceOptions": {
+                    "calcs": [
+                        "lastNotNull"
+                    ],
+                    "fields": "",
+                    "values": false
+                },
+                "textMode": "name"
+            },
+            "targets": [
+                {
+                    "datasource": {
+                        "type": "prometheus",
+                        "uid": "prometheus"
+                    },
+                    "expr": "sabnzbd_info",
+                    "instant": true,
+                    "legendFormat": "SABnzbd ({{version}})",
+                    "refId": "A"
+                }
+            ],
+            "title": "SABnzbd Server",
+            "type": "stat"
+        },
+        {
+            "datasource": {
+                "type": "prometheus",
+                "uid": "prometheus"
+            },
+            "fieldConfig": {
+                "defaults": {
+                    "color": {
+                        "mode": "fixed",
+                        "fixedColor": "text"
+                    },
+                    "thresholds": {
+                        "mode": "absolute",
+                        "steps": [
+                            {
+                                "color": "green",
+                                "value": null
+                            }
+                        ]
+                    }
+                },
+                "overrides": []
+            },
+            "gridPos": {
+                "h": 3,
+                "w": 4,
+                "x": 20,
+                "y": 4
+            },
+            "id": 69,
+            "options": {
+                "colorMode": "none",
+                "graphMode": "none",
+                "justifyMode": "center",
+                "reduceOptions": {
+                    "calcs": [
+                        "lastNotNull"
+                    ],
+                    "fields": "",
+                    "values": false
+                },
+                "textMode": "name"
+            },
+            "targets": [
+                {
+                    "datasource": {
+                        "type": "prometheus",
+                        "uid": "prometheus"
+                    },
+                    "expr": "streaming_seerr_info",
+                    "instant": true,
+                    "legendFormat": "Seerr ({{version}})",
+                    "refId": "A"
+                }
+            ],
+            "title": "Seerr Server",
             "type": "stat"
         },
         {
@@ -314,9 +903,9 @@
             },
             "gridPos": {
                 "h": 4,
-                "w": 3,
-                "x": 13,
-                "y": 1
+                "w": 6,
+                "x": 0,
+                "y": 7
             },
             "id": 4,
             "options": {
@@ -389,9 +978,9 @@
             },
             "gridPos": {
                 "h": 4,
-                "w": 3,
-                "x": 16,
-                "y": 1
+                "w": 6,
+                "x": 6,
+                "y": 7
             },
             "id": 5,
             "options": {
@@ -445,9 +1034,9 @@
             },
             "gridPos": {
                 "h": 4,
-                "w": 5,
-                "x": 19,
-                "y": 1
+                "w": 6,
+                "x": 12,
+                "y": 7
             },
             "id": 6,
             "options": {
@@ -478,12 +1067,40 @@
             "type": "stat"
         },
         {
+            "id": 50,
+            "type": "stat",
+            "title": "Usenet downloaded last 30 days",
+            "gridPos": {
+                "h": 4,
+                "w": 6,
+                "x": 18,
+                "y": 7
+            },
+            "datasource": {
+                "type": "prometheus",
+                "uid": "prometheus"
+            },
+            "targets": [
+                {
+                    "expr": "increase(sabnzbd_downloaded_bytes[30d]) / 1000000000",
+                    "refId": "A",
+                    "instant": true
+                }
+            ],
+            "fieldConfig": {
+                "defaults": {
+                    "unit": "decgbytes"
+                },
+                "overrides": []
+            }
+        },
+        {
             "collapsed": false,
             "gridPos": {
                 "h": 1,
                 "w": 24,
                 "x": 0,
-                "y": 5
+                "y": 11
             },
             "id": 101,
             "title": "Media Library",
@@ -516,349 +1133,7 @@
                 "h": 4,
                 "w": 4,
                 "x": 0,
-                "y": 6
-            },
-            "id": 30,
-            "options": {
-                "colorMode": "background_solid",
-                "graphMode": "none",
-                "justifyMode": "center",
-                "reduceOptions": {
-                    "calcs": [
-                        "lastNotNull"
-                    ],
-                    "fields": "",
-                    "values": false
-                },
-                "textMode": "value"
-            },
-            "targets": [
-                {
-                    "datasource": {
-                        "type": "prometheus",
-                        "uid": "prometheus"
-                    },
-                    "expr": "jellyfin_media_count{instance=~\"$instance\",type=\"Album\"}",
-                    "legendFormat": "",
-                    "refId": "A"
-                }
-            ],
-            "title": "Albums",
-            "type": "stat"
-        },
-        {
-            "datasource": {
-                "type": "prometheus",
-                "uid": "prometheus"
-            },
-            "fieldConfig": {
-                "defaults": {
-                    "color": {
-                        "mode": "fixed",
-                        "fixedColor": "text"
-                    },
-                    "thresholds": {
-                        "mode": "absolute",
-                        "steps": [
-                            {
-                                "color": "text",
-                                "value": null
-                            }
-                        ]
-                    }
-                },
-                "overrides": []
-            },
-            "gridPos": {
-                "h": 4,
-                "w": 4,
-                "x": 4,
-                "y": 6
-            },
-            "id": 31,
-            "options": {
-                "colorMode": "background_solid",
-                "graphMode": "none",
-                "justifyMode": "center",
-                "reduceOptions": {
-                    "calcs": [
-                        "lastNotNull"
-                    ],
-                    "fields": "",
-                    "values": false
-                },
-                "textMode": "value"
-            },
-            "targets": [
-                {
-                    "datasource": {
-                        "type": "prometheus",
-                        "uid": "prometheus"
-                    },
-                    "expr": "jellyfin_media_count{instance=~\"$instance\",type=\"Artist\"}",
-                    "legendFormat": "",
-                    "refId": "A"
-                }
-            ],
-            "title": "Artists",
-            "type": "stat"
-        },
-        {
-            "datasource": {
-                "type": "prometheus",
-                "uid": "prometheus"
-            },
-            "fieldConfig": {
-                "defaults": {
-                    "color": {
-                        "mode": "fixed",
-                        "fixedColor": "text"
-                    },
-                    "thresholds": {
-                        "mode": "absolute",
-                        "steps": [
-                            {
-                                "color": "text",
-                                "value": null
-                            }
-                        ]
-                    }
-                },
-                "overrides": []
-            },
-            "gridPos": {
-                "h": 4,
-                "w": 4,
-                "x": 8,
-                "y": 6
-            },
-            "id": 32,
-            "options": {
-                "colorMode": "background_solid",
-                "graphMode": "none",
-                "justifyMode": "center",
-                "reduceOptions": {
-                    "calcs": [
-                        "lastNotNull"
-                    ],
-                    "fields": "",
-                    "values": false
-                },
-                "textMode": "value"
-            },
-            "targets": [
-                {
-                    "datasource": {
-                        "type": "prometheus",
-                        "uid": "prometheus"
-                    },
-                    "expr": "jellyfin_media_count{instance=~\"$instance\",type=\"Book\"}",
-                    "legendFormat": "",
-                    "refId": "A"
-                }
-            ],
-            "title": "Books",
-            "type": "stat"
-        },
-        {
-            "datasource": {
-                "type": "prometheus",
-                "uid": "prometheus"
-            },
-            "fieldConfig": {
-                "defaults": {
-                    "color": {
-                        "mode": "fixed",
-                        "fixedColor": "text"
-                    },
-                    "thresholds": {
-                        "mode": "absolute",
-                        "steps": [
-                            {
-                                "color": "text",
-                                "value": null
-                            }
-                        ]
-                    }
-                },
-                "overrides": []
-            },
-            "gridPos": {
-                "h": 4,
-                "w": 4,
-                "x": 12,
-                "y": 6
-            },
-            "id": 33,
-            "options": {
-                "colorMode": "background_solid",
-                "graphMode": "none",
-                "justifyMode": "center",
-                "reduceOptions": {
-                    "calcs": [
-                        "lastNotNull"
-                    ],
-                    "fields": "",
-                    "values": false
-                },
-                "textMode": "value"
-            },
-            "targets": [
-                {
-                    "datasource": {
-                        "type": "prometheus",
-                        "uid": "prometheus"
-                    },
-                    "expr": "jellyfin_media_count{instance=~\"$instance\",type=\"BoxSet\"}",
-                    "legendFormat": "",
-                    "refId": "A"
-                }
-            ],
-            "title": "Collections",
-            "type": "stat"
-        },
-        {
-            "datasource": {
-                "type": "prometheus",
-                "uid": "prometheus"
-            },
-            "fieldConfig": {
-                "defaults": {
-                    "color": {
-                        "mode": "fixed",
-                        "fixedColor": "text"
-                    },
-                    "thresholds": {
-                        "mode": "absolute",
-                        "steps": [
-                            {
-                                "color": "text",
-                                "value": null
-                            }
-                        ]
-                    }
-                },
-                "overrides": []
-            },
-            "gridPos": {
-                "h": 4,
-                "w": 4,
-                "x": 16,
-                "y": 6
-            },
-            "id": 34,
-            "options": {
-                "colorMode": "background_solid",
-                "graphMode": "none",
-                "justifyMode": "center",
-                "reduceOptions": {
-                    "calcs": [
-                        "lastNotNull"
-                    ],
-                    "fields": "",
-                    "values": false
-                },
-                "textMode": "value"
-            },
-            "targets": [
-                {
-                    "datasource": {
-                        "type": "prometheus",
-                        "uid": "prometheus"
-                    },
-                    "expr": "jellyfin_media_count{instance=~\"$instance\",type=\"Episode\"}",
-                    "legendFormat": "",
-                    "refId": "A"
-                }
-            ],
-            "title": "Episodes",
-            "type": "stat"
-        },
-        {
-            "datasource": {
-                "type": "prometheus",
-                "uid": "prometheus"
-            },
-            "fieldConfig": {
-                "defaults": {
-                    "color": {
-                        "mode": "fixed",
-                        "fixedColor": "text"
-                    },
-                    "thresholds": {
-                        "mode": "absolute",
-                        "steps": [
-                            {
-                                "color": "text",
-                                "value": null
-                            }
-                        ]
-                    }
-                },
-                "overrides": []
-            },
-            "gridPos": {
-                "h": 4,
-                "w": 4,
-                "x": 20,
-                "y": 6
-            },
-            "id": 35,
-            "options": {
-                "colorMode": "background_solid",
-                "graphMode": "none",
-                "justifyMode": "center",
-                "reduceOptions": {
-                    "calcs": [
-                        "lastNotNull"
-                    ],
-                    "fields": "",
-                    "values": false
-                },
-                "textMode": "value"
-            },
-            "targets": [
-                {
-                    "datasource": {
-                        "type": "prometheus",
-                        "uid": "prometheus"
-                    },
-                    "expr": "jellyfin_media_count{instance=~\"$instance\",type=\"Item\"}",
-                    "legendFormat": "",
-                    "refId": "A"
-                }
-            ],
-            "title": "Items",
-            "type": "stat"
-        },
-        {
-            "datasource": {
-                "type": "prometheus",
-                "uid": "prometheus"
-            },
-            "fieldConfig": {
-                "defaults": {
-                    "color": {
-                        "mode": "fixed",
-                        "fixedColor": "text"
-                    },
-                    "thresholds": {
-                        "mode": "absolute",
-                        "steps": [
-                            {
-                                "color": "text",
-                                "value": null
-                            }
-                        ]
-                    }
-                },
-                "overrides": []
-            },
-            "gridPos": {
-                "h": 4,
-                "w": 4,
-                "x": 0,
-                "y": 10
+                "y": 12
             },
             "id": 36,
             "options": {
@@ -915,121 +1190,7 @@
                 "h": 4,
                 "w": 4,
                 "x": 4,
-                "y": 10
-            },
-            "id": 37,
-            "options": {
-                "colorMode": "background_solid",
-                "graphMode": "none",
-                "justifyMode": "center",
-                "reduceOptions": {
-                    "calcs": [
-                        "lastNotNull"
-                    ],
-                    "fields": "",
-                    "values": false
-                },
-                "textMode": "value"
-            },
-            "targets": [
-                {
-                    "datasource": {
-                        "type": "prometheus",
-                        "uid": "prometheus"
-                    },
-                    "expr": "jellyfin_media_count{instance=~\"$instance\",type=\"MusicVideo\"}",
-                    "legendFormat": "",
-                    "refId": "A"
-                }
-            ],
-            "title": "Music Videos",
-            "type": "stat"
-        },
-        {
-            "datasource": {
-                "type": "prometheus",
-                "uid": "prometheus"
-            },
-            "fieldConfig": {
-                "defaults": {
-                    "color": {
-                        "mode": "fixed",
-                        "fixedColor": "text"
-                    },
-                    "thresholds": {
-                        "mode": "absolute",
-                        "steps": [
-                            {
-                                "color": "text",
-                                "value": null
-                            }
-                        ]
-                    }
-                },
-                "overrides": []
-            },
-            "gridPos": {
-                "h": 4,
-                "w": 4,
-                "x": 8,
-                "y": 10
-            },
-            "id": 38,
-            "options": {
-                "colorMode": "background_solid",
-                "graphMode": "none",
-                "justifyMode": "center",
-                "reduceOptions": {
-                    "calcs": [
-                        "lastNotNull"
-                    ],
-                    "fields": "",
-                    "values": false
-                },
-                "textMode": "value"
-            },
-            "targets": [
-                {
-                    "datasource": {
-                        "type": "prometheus",
-                        "uid": "prometheus"
-                    },
-                    "expr": "jellyfin_media_count{instance=~\"$instance\",type=\"Program\"}",
-                    "legendFormat": "",
-                    "refId": "A"
-                }
-            ],
-            "title": "Programs",
-            "type": "stat"
-        },
-        {
-            "datasource": {
-                "type": "prometheus",
-                "uid": "prometheus"
-            },
-            "fieldConfig": {
-                "defaults": {
-                    "color": {
-                        "mode": "fixed",
-                        "fixedColor": "text"
-                    },
-                    "thresholds": {
-                        "mode": "absolute",
-                        "steps": [
-                            {
-                                "color": "text",
-                                "value": null
-                            }
-                        ]
-                    }
-                },
-                "overrides": []
-            },
-            "gridPos": {
-                "h": 4,
-                "w": 4,
-                "x": 12,
-                "y": 10
+                "y": 12
             },
             "id": 39,
             "options": {
@@ -1085,10 +1246,10 @@
             "gridPos": {
                 "h": 4,
                 "w": 4,
-                "x": 16,
-                "y": 10
+                "x": 8,
+                "y": 12
             },
-            "id": 40,
+            "id": 34,
             "options": {
                 "colorMode": "background_solid",
                 "graphMode": "none",
@@ -1108,12 +1269,12 @@
                         "type": "prometheus",
                         "uid": "prometheus"
                     },
-                    "expr": "jellyfin_media_count{instance=~\"$instance\",type=\"Song\"}",
+                    "expr": "jellyfin_media_count{instance=~\"$instance\",type=\"Episode\"}",
                     "legendFormat": "",
                     "refId": "A"
                 }
             ],
-            "title": "Songs",
+            "title": "Episodes",
             "type": "stat"
         },
         {
@@ -1142,8 +1303,65 @@
             "gridPos": {
                 "h": 4,
                 "w": 4,
-                "x": 20,
-                "y": 10
+                "x": 12,
+                "y": 12
+            },
+            "id": 33,
+            "options": {
+                "colorMode": "background_solid",
+                "graphMode": "none",
+                "justifyMode": "center",
+                "reduceOptions": {
+                    "calcs": [
+                        "lastNotNull"
+                    ],
+                    "fields": "",
+                    "values": false
+                },
+                "textMode": "value"
+            },
+            "targets": [
+                {
+                    "datasource": {
+                        "type": "prometheus",
+                        "uid": "prometheus"
+                    },
+                    "expr": "jellyfin_media_count{instance=~\"$instance\",type=\"BoxSet\"}",
+                    "legendFormat": "",
+                    "refId": "A"
+                }
+            ],
+            "title": "Collections",
+            "type": "stat"
+        },
+        {
+            "datasource": {
+                "type": "prometheus",
+                "uid": "prometheus"
+            },
+            "fieldConfig": {
+                "defaults": {
+                    "color": {
+                        "mode": "fixed",
+                        "fixedColor": "text"
+                    },
+                    "thresholds": {
+                        "mode": "absolute",
+                        "steps": [
+                            {
+                                "color": "text",
+                                "value": null
+                            }
+                        ]
+                    }
+                },
+                "overrides": []
+            },
+            "gridPos": {
+                "h": 4,
+                "w": 4,
+                "x": 16,
+                "y": 12
             },
             "id": 41,
             "options": {
@@ -1174,480 +1392,61 @@
             "type": "stat"
         },
         {
-            "collapsed": true,
-            "gridPos": {
-                "h": 1,
-                "w": 24,
-                "x": 0,
-                "y": 14
+            "datasource": {
+                "type": "prometheus",
+                "uid": "prometheus"
             },
-            "id": 109,
-            "title": "Old",
-            "type": "row",
-            "panels": [
-                {
-                    "id": 50,
-                    "type": "stat",
-                    "title": "Usenet downloaded last 30 days",
-                    "gridPos": {
-                        "h": 4,
-                        "w": 6,
-                        "x": 0,
-                        "y": 15
+            "fieldConfig": {
+                "defaults": {
+                    "color": {
+                        "mode": "fixed",
+                        "fixedColor": "text"
                     },
-                    "datasource": {
-                        "type": "prometheus",
-                        "uid": "prometheus"
-                    },
-                    "targets": [
-                        {
-                            "expr": "increase(sabnzbd_downloaded_bytes[30d]) / 1000000000",
-                            "refId": "A",
-                            "instant": true
-                        }
-                    ],
-                    "fieldConfig": {
-                        "defaults": {
-                            "unit": "decgbytes"
-                        },
-                        "overrides": []
+                    "thresholds": {
+                        "mode": "absolute",
+                        "steps": [
+                            {
+                                "color": "text",
+                                "value": null
+                            }
+                        ]
                     }
                 },
-                {
-                    "id": 51,
-                    "type": "stat",
-                    "title": "Total watchtime this month",
-                    "gridPos": {
-                        "h": 4,
-                        "w": 6,
-                        "x": 6,
-                        "y": 15
-                    },
-                    "datasource": {
-                        "type": "prometheus",
-                        "uid": "prometheus"
-                    },
-                    "targets": [
-                        {
-                            "expr": "streaming_jellyfin_watch_seconds_current_month",
-                            "refId": "A",
-                            "instant": true
-                        }
+                "overrides": []
+            },
+            "gridPos": {
+                "h": 4,
+                "w": 4,
+                "x": 20,
+                "y": 12
+            },
+            "id": 35,
+            "options": {
+                "colorMode": "background_solid",
+                "graphMode": "none",
+                "justifyMode": "center",
+                "reduceOptions": {
+                    "calcs": [
+                        "lastNotNull"
                     ],
-                    "fieldConfig": {
-                        "defaults": {
-                            "unit": "s"
-                        },
-                        "overrides": []
-                    }
+                    "fields": "",
+                    "values": false
                 },
+                "textMode": "value"
+            },
+            "targets": [
                 {
-                    "id": 52,
-                    "type": "barchart",
-                    "title": "Distinct users per day",
-                    "gridPos": {
-                        "h": 8,
-                        "w": 12,
-                        "x": 0,
-                        "y": 19
-                    },
                     "datasource": {
                         "type": "prometheus",
                         "uid": "prometheus"
                     },
-                    "targets": [
-                        {
-                            "expr": "max by (date, username) (last_over_time(streaming_jellyfin_active_user_daily_active[6h]))",
-                            "format": "table",
-                            "instant": true,
-                            "refId": "A"
-                        }
-                    ],
-                    "transformations": [
-                        {
-                            "id": "labelsToFields",
-                            "options": {
-                                "mode": "columns",
-                                "valueLabel": "username"
-                            }
-                        },
-                        {
-                            "id": "convertFieldType",
-                            "options": {
-                                "conversions": [
-                                    {
-                                        "dateFormat": "YYYY-MM-DD",
-                                        "destinationType": "time",
-                                        "targetField": "date"
-                                    }
-                                ]
-                            }
-                        },
-                        {
-                            "id": "filterByValue",
-                            "options": {
-                                "filters": [
-                                    {
-                                        "config": {
-                                            "id": "between",
-                                            "options": {
-                                                "from": "$__from",
-                                                "inclusive": true,
-                                                "to": "$__to"
-                                            }
-                                        },
-                                        "fieldName": "date"
-                                    }
-                                ],
-                                "match": "all",
-                                "type": "include"
-                            }
-                        },
-                        {
-                            "id": "groupingToMatrix",
-                            "options": {
-                                "columnField": "username",
-                                "rowField": "date",
-                                "valueField": "Value"
-                            }
-                        }
-                    ],
-                    "options": {
-                        "xAxis": {
-                            "mode": "series"
-                        },
-                        "xTickLabelRotation": 90,
-                        "orientation": "vertical",
-                        "showValue": "never",
-                        "stacking": "normal",
-                        "groupWidth": 0.8,
-                        "barWidth": 0.8,
-                        "tooltip": {
-                            "mode": "single",
-                            "sort": "none"
-                        },
-                        "legend": {
-                            "showLegend": true,
-                            "displayMode": "list",
-                            "placement": "bottom"
-                        }
-                    },
-                    "fieldConfig": {
-                        "defaults": {
-                            "unit": "short",
-                            "decimals": 0,
-                            "min": 0,
-                            "color": {
-                                "mode": "palette-classic"
-                            }
-                        },
-                        "overrides": []
-                    }
-                },
-                {
-                    "id": 53,
-                    "type": "barchart",
-                    "title": "Daily watchtime per user",
-                    "gridPos": {
-                        "h": 8,
-                        "w": 12,
-                        "x": 12,
-                        "y": 19
-                    },
-                    "datasource": {
-                        "type": "prometheus",
-                        "uid": "prometheus"
-                    },
-                    "targets": [
-                        {
-                            "expr": "sum by (date, username) (last_over_time(streaming_jellyfin_watch_seconds_day_seconds[6h]))",
-                            "format": "table",
-                            "instant": true,
-                            "refId": "A"
-                        }
-                    ],
-                    "transformations": [
-                        {
-                            "id": "labelsToFields",
-                            "options": {
-                                "mode": "columns",
-                                "valueLabel": "username"
-                            }
-                        },
-                        {
-                            "id": "convertFieldType",
-                            "options": {
-                                "conversions": [
-                                    {
-                                        "dateFormat": "YYYY-MM-DD",
-                                        "destinationType": "time",
-                                        "targetField": "date"
-                                    }
-                                ]
-                            }
-                        },
-                        {
-                            "id": "filterByValue",
-                            "options": {
-                                "filters": [
-                                    {
-                                        "config": {
-                                            "id": "between",
-                                            "options": {
-                                                "from": "$__from",
-                                                "inclusive": true,
-                                                "to": "$__to"
-                                            }
-                                        },
-                                        "fieldName": "date"
-                                    }
-                                ],
-                                "match": "all",
-                                "type": "include"
-                            }
-                        },
-                        {
-                            "id": "groupingToMatrix",
-                            "options": {
-                                "columnField": "username",
-                                "rowField": "date",
-                                "valueField": "Value"
-                            }
-                        }
-                    ],
-                    "options": {
-                        "xAxis": {
-                            "mode": "series"
-                        },
-                        "xTickLabelRotation": 90,
-                        "orientation": "vertical",
-                        "showValue": "never",
-                        "stacking": "normal",
-                        "groupWidth": 0.8,
-                        "barWidth": 0.8,
-                        "tooltip": {
-                            "mode": "single",
-                            "sort": "none"
-                        },
-                        "legend": {
-                            "showLegend": true,
-                            "displayMode": "list",
-                            "placement": "bottom"
-                        }
-                    },
-                    "fieldConfig": {
-                        "defaults": {
-                            "unit": "s",
-                            "color": {
-                                "mode": "palette-classic"
-                            }
-                        },
-                        "overrides": []
-                    }
-                },
-                {
-                    "id": 54,
-                    "type": "barchart",
-                    "title": "Weekly watchtime per user",
-                    "gridPos": {
-                        "h": 8,
-                        "w": 12,
-                        "x": 0,
-                        "y": 27
-                    },
-                    "datasource": {
-                        "type": "prometheus",
-                        "uid": "prometheus"
-                    },
-                    "targets": [
-                        {
-                            "expr": "sum by (period, period_start, username) (last_over_time(streaming_jellyfin_watch_seconds_week_seconds[6h]))",
-                            "format": "table",
-                            "instant": true,
-                            "refId": "A"
-                        }
-                    ],
-                    "transformations": [
-                        {
-                            "id": "labelsToFields",
-                            "options": {
-                                "mode": "columns",
-                                "valueLabel": "username"
-                            }
-                        },
-                        {
-                            "id": "convertFieldType",
-                            "options": {
-                                "conversions": [
-                                    {
-                                        "dateFormat": "YYYY-MM-DD",
-                                        "destinationType": "time",
-                                        "targetField": "period_start"
-                                    }
-                                ]
-                            }
-                        },
-                        {
-                            "id": "filterByValue",
-                            "options": {
-                                "filters": [
-                                    {
-                                        "config": {
-                                            "id": "between",
-                                            "options": {
-                                                "from": "$__from",
-                                                "inclusive": true,
-                                                "to": "$__to"
-                                            }
-                                        },
-                                        "fieldName": "period_start"
-                                    }
-                                ],
-                                "match": "all",
-                                "type": "include"
-                            }
-                        },
-                        {
-                            "id": "groupingToMatrix",
-                            "options": {
-                                "columnField": "username",
-                                "rowField": "period",
-                                "valueField": "Value"
-                            }
-                        }
-                    ],
-                    "options": {
-                        "xAxis": {
-                            "mode": "series"
-                        },
-                        "xTickLabelRotation": 90,
-                        "orientation": "vertical",
-                        "showValue": "never",
-                        "stacking": "normal",
-                        "groupWidth": 0.8,
-                        "barWidth": 0.8,
-                        "tooltip": {
-                            "mode": "single",
-                            "sort": "none"
-                        },
-                        "legend": {
-                            "showLegend": true,
-                            "displayMode": "list",
-                            "placement": "bottom"
-                        }
-                    },
-                    "fieldConfig": {
-                        "defaults": {
-                            "unit": "s",
-                            "color": {
-                                "mode": "palette-classic"
-                            }
-                        },
-                        "overrides": []
-                    }
-                },
-                {
-                    "id": 55,
-                    "type": "barchart",
-                    "title": "Monthly watchtime per user",
-                    "gridPos": {
-                        "h": 8,
-                        "w": 12,
-                        "x": 12,
-                        "y": 27
-                    },
-                    "datasource": {
-                        "type": "prometheus",
-                        "uid": "prometheus"
-                    },
-                    "targets": [
-                        {
-                            "expr": "sum by (period, period_start, username) (last_over_time(streaming_jellyfin_watch_seconds_month_seconds[6h]))",
-                            "format": "table",
-                            "instant": true,
-                            "refId": "A"
-                        }
-                    ],
-                    "transformations": [
-                        {
-                            "id": "labelsToFields",
-                            "options": {
-                                "mode": "columns",
-                                "valueLabel": "username"
-                            }
-                        },
-                        {
-                            "id": "convertFieldType",
-                            "options": {
-                                "conversions": [
-                                    {
-                                        "dateFormat": "YYYY-MM-DD",
-                                        "destinationType": "time",
-                                        "targetField": "period_start"
-                                    }
-                                ]
-                            }
-                        },
-                        {
-                            "id": "filterByValue",
-                            "options": {
-                                "filters": [
-                                    {
-                                        "config": {
-                                            "id": "between",
-                                            "options": {
-                                                "from": "$__from",
-                                                "inclusive": true,
-                                                "to": "$__to"
-                                            }
-                                        },
-                                        "fieldName": "period_start"
-                                    }
-                                ],
-                                "match": "all",
-                                "type": "include"
-                            }
-                        },
-                        {
-                            "id": "groupingToMatrix",
-                            "options": {
-                                "columnField": "username",
-                                "rowField": "period",
-                                "valueField": "Value"
-                            }
-                        }
-                    ],
-                    "options": {
-                        "xAxis": {
-                            "mode": "series"
-                        },
-                        "xTickLabelRotation": 90,
-                        "orientation": "vertical",
-                        "showValue": "never",
-                        "stacking": "normal",
-                        "groupWidth": 0.8,
-                        "barWidth": 0.8,
-                        "tooltip": {
-                            "mode": "single",
-                            "sort": "none"
-                        },
-                        "legend": {
-                            "showLegend": true,
-                            "displayMode": "list",
-                            "placement": "bottom"
-                        }
-                    },
-                    "fieldConfig": {
-                        "defaults": {
-                            "unit": "s",
-                            "color": {
-                                "mode": "palette-classic"
-                            }
-                        },
-                        "overrides": []
-                    }
+                    "expr": "jellyfin_media_count{instance=~\"$instance\",type=\"Item\"}",
+                    "legendFormat": "",
+                    "refId": "A"
                 }
-            ]
+            ],
+            "title": "Items",
+            "type": "stat"
         },
         {
             "collapsed": false,
@@ -1655,18 +1454,47 @@
                 "h": 1,
                 "w": 24,
                 "x": 0,
-                "y": 36
+                "y": 16
             },
             "id": 102,
-            "title": "Now Playing",
+            "title": "Playtime",
             "type": "row"
+        },
+        {
+            "id": 51,
+            "type": "stat",
+            "title": "Total watchtime this month",
+            "gridPos": {
+                "h": 4,
+                "w": 6,
+                "x": 0,
+                "y": 17
+            },
+            "datasource": {
+                "type": "prometheus",
+                "uid": "prometheus"
+            },
+            "targets": [
+                {
+                    "expr": "streaming_jellyfin_watch_seconds_current_month / 3600",
+                    "refId": "A",
+                    "instant": true
+                }
+            ],
+            "fieldConfig": {
+                "defaults": {
+                    "unit": "suffix: h",
+                    "decimals": 1
+                },
+                "overrides": []
+            }
         },
         {
             "datasource": {
                 "type": "prometheus",
                 "uid": "prometheus"
             },
-            "description": "Timeline of active playback sessions. Gaps indicate paused or stopped playback.",
+            "description": "One row per Jellyfin account. Coloured bars show what was playing and on which device; empty stretches mean idle.",
             "fieldConfig": {
                 "defaults": {
                     "color": {
@@ -1692,6 +1520,15 @@
                                 }
                             },
                             "type": "value"
+                        },
+                        {
+                            "options": {
+                                "__idle__": {
+                                    "color": "transparent",
+                                    "text": " "
+                                }
+                            },
+                            "type": "value"
                         }
                     ],
                     "thresholds": {
@@ -1711,10 +1548,10 @@
                 "overrides": []
             },
             "gridPos": {
-                "h": 8,
+                "h": 12,
                 "w": 24,
                 "x": 0,
-                "y": 37
+                "y": 21
             },
             "id": 10,
             "options": {
@@ -1740,7 +1577,7 @@
                         "uid": "prometheus"
                     },
                     "editorMode": "code",
-                    "expr": "max by (user_device, item_index_clean, type) (\n  label_replace(\n    label_join(\n      label_join(\n        label_join(\n          jellyfin_now_playing_state{instance=~\"$instance\"} == 1,\n          \"item_index\",\n          \" \",\n          \"series_season\",\n          \"series_episode\"\n        ),\n        \"full_name\",\n        \" - \",\n        \"series_title\",\n        \"item_index\",\n        \"title\"\n      ),\n      \"user_device\",\n      \" - \",\n      \"username\",\n      \"device\"\n    ),\n    \"item_index_clean\",\n    \"$1\",\n    \"full_name\",\n    \"^[- ]*(.*?)[- ]*$\"\n  )\n)\n",
+                    "expr": "max by (username, item_index_clean) (\n  label_replace(\n    label_join(\n      label_replace(\n        label_join(\n          label_join(\n            max_over_time(jellyfin_now_playing_state{instance=~\"$instance\"}[$__interval]) == 1,\n            \"item_index\", \" \", \"series_season\", \"series_episode\"\n          ),\n          \"full_name\", \" - \", \"series_title\", \"item_index\", \"title\"\n        ),\n        \"item_clean\", \"$1\", \"full_name\", \"^[- ]*(.*?)[- ]*$\"\n      ),\n      \"item_tmp\", \" (\", \"item_clean\", \"device\"\n    ),\n    \"item_index_clean\", \"$1)\", \"item_tmp\", \"(.+)\"\n  )\n)\nor on (username)\nlabel_replace(\n  max by (username) (jellyfin_user_account{instance=~\"$instance\"}),\n  \"item_index_clean\", \"__idle__\", \"\", \"\"\n)\n",
                     "instant": false,
                     "legendFormat": "__auto",
                     "range": true,
@@ -1770,7 +1607,7 @@
                                     "id": "isNotNull",
                                     "options": {}
                                 },
-                                "fieldName": "user_device"
+                                "fieldName": "username"
                             }
                         ],
                         "match": "any",
@@ -1797,7 +1634,7 @@
                         "mode": "reduceRow",
                         "reduce": {
                             "include": [
-                                "user_device"
+                                "username"
                             ],
                             "reducer": "lastNotNull"
                         }
@@ -1831,12 +1668,418 @@
             "type": "state-timeline"
         },
         {
+            "id": 53,
+            "type": "barchart",
+            "title": "Daily watchtime per user",
+            "gridPos": {
+                "h": 8,
+                "w": 24,
+                "x": 0,
+                "y": 33
+            },
+            "datasource": {
+                "type": "prometheus",
+                "uid": "prometheus"
+            },
+            "targets": [
+                {
+                    "expr": "sum by (date, username) (last_over_time(streaming_jellyfin_watch_seconds_day_seconds[6h]))",
+                    "format": "table",
+                    "instant": true,
+                    "refId": "A"
+                }
+            ],
+            "transformations": [
+                {
+                    "id": "labelsToFields",
+                    "options": {
+                        "mode": "columns",
+                        "valueLabel": "username"
+                    }
+                },
+                {
+                    "id": "convertFieldType",
+                    "options": {
+                        "conversions": [
+                            {
+                                "dateFormat": "YYYY-MM-DD",
+                                "destinationType": "time",
+                                "targetField": "date"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "filterByValue",
+                    "options": {
+                        "filters": [
+                            {
+                                "config": {
+                                    "id": "between",
+                                    "options": {
+                                        "from": "$__from",
+                                        "inclusive": true,
+                                        "to": "$__to"
+                                    }
+                                },
+                                "fieldName": "date"
+                            }
+                        ],
+                        "match": "all",
+                        "type": "include"
+                    }
+                },
+                {
+                    "id": "groupingToMatrix",
+                    "options": {
+                        "columnField": "username",
+                        "rowField": "date",
+                        "valueField": "Value"
+                    }
+                }
+            ],
+            "options": {
+                "xAxis": {
+                    "mode": "series"
+                },
+                "xTickLabelRotation": 90,
+                "orientation": "vertical",
+                "showValue": "never",
+                "stacking": "normal",
+                "groupWidth": 0.8,
+                "barWidth": 0.8,
+                "tooltip": {
+                    "mode": "single",
+                    "sort": "none"
+                },
+                "legend": {
+                    "showLegend": true,
+                    "displayMode": "list",
+                    "placement": "bottom"
+                }
+            },
+            "fieldConfig": {
+                "defaults": {
+                    "unit": "s",
+                    "color": {
+                        "mode": "palette-classic"
+                    }
+                },
+                "overrides": []
+            }
+        },
+        {
+            "id": 54,
+            "type": "barchart",
+            "title": "Weekly watchtime per user",
+            "gridPos": {
+                "h": 8,
+                "w": 24,
+                "x": 0,
+                "y": 41
+            },
+            "datasource": {
+                "type": "prometheus",
+                "uid": "prometheus"
+            },
+            "targets": [
+                {
+                    "expr": "sum by (period, period_start, username) (last_over_time(streaming_jellyfin_watch_seconds_week_seconds[6h]))",
+                    "format": "table",
+                    "instant": true,
+                    "refId": "A"
+                }
+            ],
+            "transformations": [
+                {
+                    "id": "labelsToFields",
+                    "options": {
+                        "mode": "columns",
+                        "valueLabel": "username"
+                    }
+                },
+                {
+                    "id": "convertFieldType",
+                    "options": {
+                        "conversions": [
+                            {
+                                "dateFormat": "YYYY-MM-DD",
+                                "destinationType": "time",
+                                "targetField": "period_start"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "filterByValue",
+                    "options": {
+                        "filters": [
+                            {
+                                "config": {
+                                    "id": "between",
+                                    "options": {
+                                        "from": "$__from",
+                                        "inclusive": true,
+                                        "to": "$__to"
+                                    }
+                                },
+                                "fieldName": "period_start"
+                            }
+                        ],
+                        "match": "all",
+                        "type": "include"
+                    }
+                },
+                {
+                    "id": "groupingToMatrix",
+                    "options": {
+                        "columnField": "username",
+                        "rowField": "period",
+                        "valueField": "Value"
+                    }
+                }
+            ],
+            "options": {
+                "xAxis": {
+                    "mode": "series"
+                },
+                "xTickLabelRotation": 90,
+                "orientation": "vertical",
+                "showValue": "never",
+                "stacking": "normal",
+                "groupWidth": 0.8,
+                "barWidth": 0.8,
+                "tooltip": {
+                    "mode": "single",
+                    "sort": "none"
+                },
+                "legend": {
+                    "showLegend": true,
+                    "displayMode": "list",
+                    "placement": "bottom"
+                }
+            },
+            "fieldConfig": {
+                "defaults": {
+                    "unit": "s",
+                    "color": {
+                        "mode": "palette-classic"
+                    }
+                },
+                "overrides": []
+            }
+        },
+        {
+            "id": 55,
+            "type": "barchart",
+            "title": "Monthly watchtime per user",
+            "gridPos": {
+                "h": 8,
+                "w": 24,
+                "x": 0,
+                "y": 49
+            },
+            "datasource": {
+                "type": "prometheus",
+                "uid": "prometheus"
+            },
+            "targets": [
+                {
+                    "expr": "sum by (period, period_start, username) (last_over_time(streaming_jellyfin_watch_seconds_month_seconds[6h]))",
+                    "format": "table",
+                    "instant": true,
+                    "refId": "A"
+                }
+            ],
+            "transformations": [
+                {
+                    "id": "labelsToFields",
+                    "options": {
+                        "mode": "columns",
+                        "valueLabel": "username"
+                    }
+                },
+                {
+                    "id": "convertFieldType",
+                    "options": {
+                        "conversions": [
+                            {
+                                "dateFormat": "YYYY-MM-DD",
+                                "destinationType": "time",
+                                "targetField": "period_start"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "filterByValue",
+                    "options": {
+                        "filters": [
+                            {
+                                "config": {
+                                    "id": "between",
+                                    "options": {
+                                        "from": "$__from",
+                                        "inclusive": true,
+                                        "to": "$__to"
+                                    }
+                                },
+                                "fieldName": "period_start"
+                            }
+                        ],
+                        "match": "all",
+                        "type": "include"
+                    }
+                },
+                {
+                    "id": "groupingToMatrix",
+                    "options": {
+                        "columnField": "username",
+                        "rowField": "period",
+                        "valueField": "Value"
+                    }
+                }
+            ],
+            "options": {
+                "xAxis": {
+                    "mode": "series"
+                },
+                "xTickLabelRotation": 90,
+                "orientation": "vertical",
+                "showValue": "never",
+                "stacking": "normal",
+                "groupWidth": 0.8,
+                "barWidth": 0.8,
+                "tooltip": {
+                    "mode": "single",
+                    "sort": "none"
+                },
+                "legend": {
+                    "showLegend": true,
+                    "displayMode": "list",
+                    "placement": "bottom"
+                }
+            },
+            "fieldConfig": {
+                "defaults": {
+                    "unit": "s",
+                    "color": {
+                        "mode": "palette-classic"
+                    }
+                },
+                "overrides": []
+            }
+        },
+        {
+            "id": 52,
+            "type": "barchart",
+            "title": "Distinct users per day",
+            "gridPos": {
+                "h": 8,
+                "w": 24,
+                "x": 0,
+                "y": 57
+            },
+            "datasource": {
+                "type": "prometheus",
+                "uid": "prometheus"
+            },
+            "targets": [
+                {
+                    "expr": "max by (date, username) (last_over_time(streaming_jellyfin_active_user_daily_active[6h]))",
+                    "format": "table",
+                    "instant": true,
+                    "refId": "A"
+                }
+            ],
+            "transformations": [
+                {
+                    "id": "labelsToFields",
+                    "options": {
+                        "mode": "columns",
+                        "valueLabel": "username"
+                    }
+                },
+                {
+                    "id": "convertFieldType",
+                    "options": {
+                        "conversions": [
+                            {
+                                "dateFormat": "YYYY-MM-DD",
+                                "destinationType": "time",
+                                "targetField": "date"
+                            }
+                        ]
+                    }
+                },
+                {
+                    "id": "filterByValue",
+                    "options": {
+                        "filters": [
+                            {
+                                "config": {
+                                    "id": "between",
+                                    "options": {
+                                        "from": "$__from",
+                                        "inclusive": true,
+                                        "to": "$__to"
+                                    }
+                                },
+                                "fieldName": "date"
+                            }
+                        ],
+                        "match": "all",
+                        "type": "include"
+                    }
+                },
+                {
+                    "id": "groupingToMatrix",
+                    "options": {
+                        "columnField": "username",
+                        "rowField": "date",
+                        "valueField": "Value"
+                    }
+                }
+            ],
+            "options": {
+                "xAxis": {
+                    "mode": "series"
+                },
+                "xTickLabelRotation": 90,
+                "orientation": "vertical",
+                "showValue": "never",
+                "stacking": "normal",
+                "groupWidth": 0.8,
+                "barWidth": 0.8,
+                "tooltip": {
+                    "mode": "single",
+                    "sort": "none"
+                },
+                "legend": {
+                    "showLegend": true,
+                    "displayMode": "list",
+                    "placement": "bottom"
+                }
+            },
+            "fieldConfig": {
+                "defaults": {
+                    "unit": "short",
+                    "decimals": 0,
+                    "min": 0,
+                    "color": {
+                        "mode": "palette-classic"
+                    }
+                },
+                "overrides": []
+            }
+        },
+        {
             "collapsed": false,
             "gridPos": {
                 "h": 1,
                 "w": 24,
                 "x": 0,
-                "y": 48
+                "y": 65
             },
             "id": 103,
             "title": "Users",
@@ -1959,7 +2202,7 @@
                 "h": 7,
                 "w": 12,
                 "x": 0,
-                "y": 49
+                "y": 66
             },
             "id": 12,
             "options": {
@@ -2080,7 +2323,7 @@
                 "h": 7,
                 "w": 12,
                 "x": 12,
-                "y": 49
+                "y": 66
             },
             "id": 13,
             "options": {
@@ -2147,7 +2390,7 @@
                 "h": 1,
                 "w": 24,
                 "x": 0,
-                "y": 56
+                "y": 73
             },
             "id": 104,
             "title": "Transcoding",
@@ -2263,7 +2506,7 @@
                         "h": 5,
                         "w": 24,
                         "x": 0,
-                        "y": 57
+                        "y": 74
                     },
                     "id": 14,
                     "options": {
@@ -2420,7 +2663,7 @@
                         "h": 5,
                         "w": 12,
                         "x": 0,
-                        "y": 62
+                        "y": 79
                     },
                     "id": 16,
                     "options": {
@@ -2529,7 +2772,7 @@
                         "h": 5,
                         "w": 12,
                         "x": 12,
-                        "y": 62
+                        "y": 47
                     },
                     "id": 15,
                     "options": {
@@ -2570,7 +2813,7 @@
                 "h": 1,
                 "w": 24,
                 "x": 0,
-                "y": 57
+                "y": 74
             },
             "id": 105,
             "title": "Activity",
@@ -2651,7 +2894,7 @@
                         "h": 8,
                         "w": 24,
                         "x": 0,
-                        "y": 58
+                        "y": 75
                     },
                     "id": 17,
                     "options": {
@@ -2752,484 +2995,7 @@
                 "h": 1,
                 "w": 24,
                 "x": 0,
-                "y": 58
-            },
-            "id": 106,
-            "title": "Storage",
-            "type": "row",
-            "panels": [
-                {
-                    "datasource": {
-                        "type": "prometheus",
-                        "uid": "prometheus"
-                    },
-                    "description": "Total storage capacity per location. Libraries sharing the same underlying disk are merged into one entry.",
-                    "fieldConfig": {
-                        "defaults": {
-                            "color": {
-                                "mode": "thresholds"
-                            },
-                            "thresholds": {
-                                "mode": "absolute",
-                                "steps": [
-                                    {
-                                        "color": "blue",
-                                        "value": null
-                                    }
-                                ]
-                            },
-                            "unit": "bytes"
-                        },
-                        "overrides": []
-                    },
-                    "gridPos": {
-                        "h": 4,
-                        "w": 24,
-                        "x": 0,
-                        "y": 59
-                    },
-                    "id": 24,
-                    "options": {
-                        "colorMode": "background_solid",
-                        "graphMode": "none",
-                        "justifyMode": "center",
-                        "reduceOptions": {
-                            "calcs": [
-                                "lastNotNull"
-                            ],
-                            "fields": "",
-                            "values": false
-                        },
-                        "textMode": "value_and_name"
-                    },
-                    "targets": [
-                        {
-                            "datasource": {
-                                "type": "prometheus",
-                                "uid": "prometheus"
-                            },
-                            "editorMode": "code",
-                            "expr": "(jellyfin_storage_used_bytes{instance=~\"$instance\",location!=\"library\"} + jellyfin_storage_free_bytes{instance=~\"$instance\",location!=\"library\"})\nor\nlabel_replace(\n  max without (name, path) (jellyfin_storage_used_bytes{instance=~\"$instance\",location=\"library\"})\n  + max without (name, path) (jellyfin_storage_free_bytes{instance=~\"$instance\",location=\"library\"}),\n  \"name\", \"Libraries\", \"\", \"\"\n)",
-                            "legendFormat": "{{name}} ({{location}})",
-                            "instant": true,
-                            "refId": "A"
-                        }
-                    ],
-                    "title": "Total Storage",
-                    "type": "stat"
-                },
-                {
-                    "datasource": {
-                        "type": "prometheus",
-                        "uid": "prometheus"
-                    },
-                    "description": "Percentage of storage used per location. Libraries sharing the same disk are merged.",
-                    "fieldConfig": {
-                        "defaults": {
-                            "color": {
-                                "mode": "thresholds"
-                            },
-                            "max": 100,
-                            "min": 0,
-                            "thresholds": {
-                                "mode": "absolute",
-                                "steps": [
-                                    {
-                                        "color": "green",
-                                        "value": null
-                                    },
-                                    {
-                                        "color": "yellow",
-                                        "value": 70
-                                    },
-                                    {
-                                        "color": "orange",
-                                        "value": 85
-                                    },
-                                    {
-                                        "color": "red",
-                                        "value": 95
-                                    }
-                                ]
-                            },
-                            "unit": "percent"
-                        },
-                        "overrides": []
-                    },
-                    "gridPos": {
-                        "h": 8,
-                        "w": 12,
-                        "x": 0,
-                        "y": 63
-                    },
-                    "id": 18,
-                    "options": {
-                        "displayMode": "gradient",
-                        "maxVizHeight": 50,
-                        "minVizHeight": 16,
-                        "minVizWidth": 75,
-                        "namePlacement": "auto",
-                        "orientation": "horizontal",
-                        "reduceOptions": {
-                            "calcs": [
-                                "lastNotNull"
-                            ],
-                            "fields": "",
-                            "values": false
-                        },
-                        "showUnfilled": true,
-                        "sizing": "auto",
-                        "valueMode": "color"
-                    },
-                    "targets": [
-                        {
-                            "datasource": {
-                                "type": "prometheus",
-                                "uid": "prometheus"
-                            },
-                            "editorMode": "code",
-                            "expr": "100 * jellyfin_storage_used_bytes{instance=~\"$instance\",location!=\"library\"}\n/ (jellyfin_storage_used_bytes{instance=~\"$instance\",location!=\"library\"} + jellyfin_storage_free_bytes{instance=~\"$instance\",location!=\"library\"})\nor\nlabel_replace(\n  100 * max without (name, path) (jellyfin_storage_used_bytes{instance=~\"$instance\",location=\"library\"})\n  / (\n    max without (name, path) (jellyfin_storage_used_bytes{instance=~\"$instance\",location=\"library\"})\n    + max without (name, path) (jellyfin_storage_free_bytes{instance=~\"$instance\",location=\"library\"})\n  ),\n  \"name\", \"Libraries\", \"\", \"\"\n)",
-                            "legendFormat": "{{name}} ({{location}})",
-                            "refId": "A"
-                        }
-                    ],
-                    "title": "Storage Usage %",
-                    "type": "bargauge"
-                },
-                {
-                    "datasource": {
-                        "type": "prometheus",
-                        "uid": "prometheus"
-                    },
-                    "description": "Storage breakdown per location. Libraries sharing the same disk are merged into one row.",
-                    "fieldConfig": {
-                        "defaults": {
-                            "color": {
-                                "mode": "thresholds"
-                            },
-                            "custom": {
-                                "align": "auto",
-                                "cellOptions": {
-                                    "type": "auto"
-                                },
-                                "filterable": true,
-                                "inspect": false
-                            },
-                            "thresholds": {
-                                "mode": "absolute",
-                                "steps": [
-                                    {
-                                        "color": "green",
-                                        "value": null
-                                    }
-                                ]
-                            }
-                        },
-                        "overrides": [
-                            {
-                                "matcher": {
-                                    "id": "byName",
-                                    "options": "Used"
-                                },
-                                "properties": [
-                                    {
-                                        "id": "unit",
-                                        "value": "bytes"
-                                    },
-                                    {
-                                        "id": "custom.width",
-                                        "value": 120
-                                    }
-                                ]
-                            },
-                            {
-                                "matcher": {
-                                    "id": "byName",
-                                    "options": "Free"
-                                },
-                                "properties": [
-                                    {
-                                        "id": "unit",
-                                        "value": "bytes"
-                                    },
-                                    {
-                                        "id": "custom.width",
-                                        "value": 120
-                                    }
-                                ]
-                            },
-                            {
-                                "matcher": {
-                                    "id": "byName",
-                                    "options": "Total"
-                                },
-                                "properties": [
-                                    {
-                                        "id": "unit",
-                                        "value": "bytes"
-                                    },
-                                    {
-                                        "id": "custom.width",
-                                        "value": 120
-                                    }
-                                ]
-                            },
-                            {
-                                "matcher": {
-                                    "id": "byName",
-                                    "options": "Total"
-                                },
-                                "properties": [
-                                    {
-                                        "id": "unit",
-                                        "value": "bytes"
-                                    },
-                                    {
-                                        "id": "custom.width",
-                                        "value": 120
-                                    }
-                                ]
-                            }
-                        ]
-                    },
-                    "gridPos": {
-                        "h": 8,
-                        "w": 12,
-                        "x": 12,
-                        "y": 63
-                    },
-                    "id": 19,
-                    "options": {
-                        "cellHeight": "sm",
-                        "footer": {
-                            "countRows": false,
-                            "enablePagination": false,
-                            "fields": [
-                                "Used",
-                                "Free",
-                                "Total"
-                            ],
-                            "reducer": [
-                                "sum"
-                            ],
-                            "show": true
-                        },
-                        "showHeader": true,
-                        "sortBy": [
-                            {
-                                "desc": true,
-                                "displayName": "Used"
-                            }
-                        ]
-                    },
-                    "targets": [
-                        {
-                            "datasource": {
-                                "type": "prometheus",
-                                "uid": "prometheus"
-                            },
-                            "editorMode": "code",
-                            "expr": "max by (name, location) (jellyfin_storage_used_bytes{instance=~\"$instance\",location!=\"library\"})\nor\nlabel_replace(\n  max without (name, path) (jellyfin_storage_used_bytes{instance=~\"$instance\",location=\"library\"}),\n  \"name\", \"Libraries\", \"\", \"\"\n)",
-                            "format": "table",
-                            "instant": true,
-                            "refId": "used"
-                        },
-                        {
-                            "datasource": {
-                                "type": "prometheus",
-                                "uid": "prometheus"
-                            },
-                            "editorMode": "code",
-                            "expr": "max by (name, location) (jellyfin_storage_free_bytes{instance=~\"$instance\",location!=\"library\"})\nor\nlabel_replace(\n  max without (name, path) (jellyfin_storage_free_bytes{instance=~\"$instance\",location=\"library\"}),\n  \"name\", \"Libraries\", \"\", \"\"\n)",
-                            "format": "table",
-                            "instant": true,
-                            "refId": "free"
-                        }
-                    ],
-                    "title": "Storage Details",
-                    "transformations": [
-                        {
-                            "id": "merge",
-                            "options": {}
-                        },
-                        {
-                            "id": "calculateField",
-                            "options": {
-                                "alias": "Total",
-                                "binary": {
-                                    "left": "Value #used",
-                                    "operator": "+",
-                                    "right": "Value #free"
-                                },
-                                "mode": "binary"
-                            }
-                        },
-                        {
-                            "id": "organize",
-                            "options": {
-                                "excludeByName": {
-                                    "Time": true,
-                                    "Time 1": true,
-                                    "Time 2": true,
-                                    "__name__": true,
-                                    "instance": true,
-                                    "job": true
-                                },
-                                "renameByName": {
-                                    "Value #used": "Used",
-                                    "Value #free": "Free",
-                                    "location": "Location",
-                                    "name": "Name"
-                                },
-                                "indexByName": {
-                                    "name": 0,
-                                    "location": 1,
-                                    "Value #used": 2,
-                                    "Value #free": 3,
-                                    "Total": 4
-                                }
-                            }
-                        }
-                    ],
-                    "type": "table"
-                },
-                {
-                    "datasource": {
-                        "type": "prometheus",
-                        "uid": "prometheus"
-                    },
-                    "description": "Library storage usage over time. Libraries on the same disk are merged. Stacked area shows used vs free.",
-                    "fieldConfig": {
-                        "defaults": {
-                            "color": {
-                                "mode": "palette-classic"
-                            },
-                            "custom": {
-                                "axisBorderShow": false,
-                                "axisCenteredZero": false,
-                                "axisLabel": "",
-                                "axisPlacement": "auto",
-                                "barAlignment": 0,
-                                "drawStyle": "line",
-                                "fillOpacity": 30,
-                                "gradientMode": "scheme",
-                                "hideFrom": {
-                                    "legend": false,
-                                    "tooltip": false,
-                                    "viz": false
-                                },
-                                "lineInterpolation": "smooth",
-                                "lineWidth": 1,
-                                "pointSize": 5,
-                                "showPoints": "never",
-                                "spanNulls": false,
-                                "stacking": {
-                                    "group": "A",
-                                    "mode": "normal"
-                                },
-                                "thresholdsStyle": {
-                                    "mode": "off"
-                                }
-                            },
-                            "unit": "bytes",
-                            "thresholds": {
-                                "mode": "absolute",
-                                "steps": [
-                                    {
-                                        "color": "green",
-                                        "value": null
-                                    }
-                                ]
-                            }
-                        },
-                        "overrides": [
-                            {
-                                "matcher": {
-                                    "id": "byRegexp",
-                                    "options": ".*Used"
-                                },
-                                "properties": [
-                                    {
-                                        "id": "color",
-                                        "value": {
-                                            "fixedColor": "orange",
-                                            "mode": "fixed"
-                                        }
-                                    }
-                                ]
-                            },
-                            {
-                                "matcher": {
-                                    "id": "byRegexp",
-                                    "options": ".*Free"
-                                },
-                                "properties": [
-                                    {
-                                        "id": "color",
-                                        "value": {
-                                            "fixedColor": "green",
-                                            "mode": "fixed"
-                                        }
-                                    }
-                                ]
-                            }
-                        ]
-                    },
-                    "gridPos": {
-                        "h": 8,
-                        "w": 24,
-                        "x": 0,
-                        "y": 71
-                    },
-                    "id": 20,
-                    "options": {
-                        "legend": {
-                            "calcs": [
-                                "lastNotNull"
-                            ],
-                            "displayMode": "table",
-                            "placement": "right",
-                            "showLegend": true
-                        },
-                        "tooltip": {
-                            "mode": "multi",
-                            "sort": "desc"
-                        }
-                    },
-                    "targets": [
-                        {
-                            "datasource": {
-                                "type": "prometheus",
-                                "uid": "prometheus"
-                            },
-                            "editorMode": "code",
-                            "expr": "label_replace(\n  max without (name, path) (jellyfin_storage_used_bytes{instance=~\"$instance\",location=\"library\"}),\n  \"name\", \"Libraries\", \"\", \"\"\n)",
-                            "legendFormat": "{{name}} - Used",
-                            "refId": "A"
-                        },
-                        {
-                            "datasource": {
-                                "type": "prometheus",
-                                "uid": "prometheus"
-                            },
-                            "editorMode": "code",
-                            "expr": "label_replace(\n  max without (name, path) (jellyfin_storage_free_bytes{instance=~\"$instance\",location=\"library\"}),\n  \"name\", \"Libraries\", \"\", \"\"\n)",
-                            "legendFormat": "{{name}} - Free",
-                            "refId": "B"
-                        }
-                    ],
-                    "title": "Library Storage Over Time",
-                    "type": "timeseries"
-                }
-            ]
-        },
-        {
-            "collapsed": true,
-            "gridPos": {
-                "h": 1,
-                "w": 24,
-                "x": 0,
-                "y": 59
+                "y": 75
             },
             "id": 107,
             "title": "Scheduled Tasks",
@@ -3375,7 +3141,7 @@
                         "h": 10,
                         "w": 24,
                         "x": 0,
-                        "y": 60
+                        "y": 76
                     },
                     "id": 21,
                     "options": {
@@ -3493,7 +3259,7 @@
                 "h": 1,
                 "w": 24,
                 "x": 0,
-                "y": 60
+                "y": 76
             },
             "id": 108,
             "title": "Scrape Performance",
@@ -3553,7 +3319,7 @@
                 "h": 7,
                 "w": 12,
                 "x": 0,
-                "y": 61
+                "y": 77
             },
             "id": 22,
             "options": {
@@ -3630,7 +3396,7 @@
                 "h": 7,
                 "w": 12,
                 "x": 12,
-                "y": 61
+                "y": 77
             },
             "id": 23,
             "options": {
@@ -3702,7 +3468,7 @@
         ]
     },
     "time": {
-        "from": "now/d",
+        "from": "now-30d",
         "to": "now"
     },
     "timepicker": {},

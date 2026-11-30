@@ -50,7 +50,7 @@ modules:
       Content-Type: application/json
     body:
       content: >-
-        {"CustomQueryString":"SELECT date(DateCreated, 'localtime') AS ActivityDate, UserId, 1 AS Active FROM PlaybackActivity WHERE DateCreated >= datetime('now', '-365 days') GROUP BY ActivityDate, UserId ORDER BY ActivityDate, UserId","ReplaceUserId":true}
+        {"CustomQueryString":"WITH RECURSIVE days(d) AS (SELECT date('now','localtime','-364 days') UNION ALL SELECT date(d,'+1 day') FROM days WHERE d < date('now','localtime')), users AS (SELECT DISTINCT UserId FROM PlaybackActivity WHERE DateCreated >= datetime('now','-365 days')), agg AS (SELECT DISTINCT date(DateCreated,'localtime') AS d, UserId FROM PlaybackActivity WHERE DateCreated >= datetime('now','-365 days')) SELECT days.d AS ActivityDate, users.UserId, CASE WHEN agg.UserId IS NULL THEN 0 ELSE 1 END AS Active FROM days CROSS JOIN users LEFT JOIN agg ON agg.d = days.d AND agg.UserId = users.UserId ORDER BY days.d, users.UserId","ReplaceUserId":true}
     metrics:
       - name: streaming_jellyfin_active_user_daily
         type: object
@@ -68,7 +68,7 @@ modules:
       Content-Type: application/json
     body:
       content: >-
-        {"CustomQueryString":"SELECT date(DateCreated, 'localtime') AS ActivityDate, UserId, SUM(PlayDuration) AS WatchSeconds FROM PlaybackActivity WHERE DateCreated >= datetime('now', '-365 days') GROUP BY ActivityDate, UserId ORDER BY ActivityDate, UserId","ReplaceUserId":true}
+        {"CustomQueryString":"WITH RECURSIVE days(d) AS (SELECT date('now','localtime','-364 days') UNION ALL SELECT date(d,'+1 day') FROM days WHERE d < date('now','localtime')), users AS (SELECT DISTINCT UserId FROM PlaybackActivity WHERE DateCreated >= datetime('now','-365 days')), agg AS (SELECT date(DateCreated,'localtime') AS d, UserId, SUM(PlayDuration) AS s FROM PlaybackActivity WHERE DateCreated >= datetime('now','-365 days') GROUP BY d, UserId) SELECT days.d AS ActivityDate, users.UserId, COALESCE(agg.s, 0) AS WatchSeconds FROM days CROSS JOIN users LEFT JOIN agg ON agg.d = days.d AND agg.UserId = users.UserId ORDER BY days.d, users.UserId","ReplaceUserId":true}
     metrics:
       - name: streaming_jellyfin_watch_seconds_day
         type: object
@@ -86,7 +86,7 @@ modules:
       Content-Type: application/json
     body:
       content: >-
-        {"CustomQueryString":"SELECT strftime('%Y-W%W', DateCreated, 'localtime') AS ActivityWeek, date(DateCreated, 'localtime', 'weekday 0', '-6 days') AS PeriodStart, UserId, SUM(PlayDuration) AS WatchSeconds FROM PlaybackActivity WHERE DateCreated >= datetime('now', '-1 year') GROUP BY ActivityWeek, PeriodStart, UserId ORDER BY PeriodStart, UserId","ReplaceUserId":true}
+        {"CustomQueryString":"WITH RECURSIVE weeks(ws) AS (SELECT date('now','localtime','weekday 0','-6 days','-357 days') UNION ALL SELECT date(ws,'+7 days') FROM weeks WHERE ws < date('now','localtime','weekday 0','-6 days')), users AS (SELECT DISTINCT UserId FROM PlaybackActivity WHERE DateCreated >= datetime('now','-1 year')), agg AS (SELECT date(DateCreated,'localtime','weekday 0','-6 days') AS ws, UserId, SUM(PlayDuration) AS s FROM PlaybackActivity WHERE DateCreated >= datetime('now','-1 year') GROUP BY ws, UserId) SELECT strftime('%Y-W%W', weeks.ws) AS ActivityWeek, weeks.ws AS PeriodStart, users.UserId, COALESCE(agg.s, 0) AS WatchSeconds FROM weeks CROSS JOIN users LEFT JOIN agg ON agg.ws = weeks.ws AND agg.UserId = users.UserId ORDER BY weeks.ws, users.UserId","ReplaceUserId":true}
     metrics:
       - name: streaming_jellyfin_watch_seconds_week
         type: object
@@ -105,7 +105,7 @@ modules:
       Content-Type: application/json
     body:
       content: >-
-        {"CustomQueryString":"SELECT strftime('%Y-%m', DateCreated, 'localtime') AS ActivityMonth, date(DateCreated, 'localtime', 'start of month') AS PeriodStart, UserId, SUM(PlayDuration) AS WatchSeconds FROM PlaybackActivity WHERE DateCreated >= datetime('now', '-1 year') GROUP BY ActivityMonth, PeriodStart, UserId ORDER BY PeriodStart, UserId","ReplaceUserId":true}
+        {"CustomQueryString":"WITH RECURSIVE months(ms) AS (SELECT date('now','localtime','start of month','-11 months') UNION ALL SELECT date(ms,'+1 month') FROM months WHERE ms < date('now','localtime','start of month')), users AS (SELECT DISTINCT UserId FROM PlaybackActivity WHERE DateCreated >= datetime('now','-1 year')), agg AS (SELECT date(DateCreated,'localtime','start of month') AS ms, UserId, SUM(PlayDuration) AS s FROM PlaybackActivity WHERE DateCreated >= datetime('now','-1 year') GROUP BY ms, UserId) SELECT strftime('%Y-%m', months.ms) AS ActivityMonth, months.ms AS PeriodStart, users.UserId, COALESCE(agg.s, 0) AS WatchSeconds FROM months CROSS JOIN users LEFT JOIN agg ON agg.ms = months.ms AND agg.UserId = users.UserId ORDER BY months.ms, users.UserId","ReplaceUserId":true}
     metrics:
       - name: streaming_jellyfin_watch_seconds_month
         type: object
@@ -129,3 +129,56 @@ modules:
       - name: streaming_jellyfin_watch_seconds_current_month
         path: '{ .results[0][0] }'
         help: Total Jellyfin watchtime in the current calendar month
+
+  sonarr_status:
+    headers:
+      X-Api-Key: '__SONARR_API_KEY__'
+    metrics:
+      - name: streaming_sonarr
+        type: object
+        path: '{ @ }'
+        help: Sonarr instance information
+        labels:
+          version: '{ .version }'
+          instance_name: '{ .instanceName }'
+        values:
+          info: 1
+
+  radarr_status:
+    headers:
+      X-Api-Key: '__RADARR_API_KEY__'
+    metrics:
+      - name: streaming_radarr
+        type: object
+        path: '{ @ }'
+        help: Radarr instance information
+        labels:
+          version: '{ .version }'
+          instance_name: '{ .instanceName }'
+        values:
+          info: 1
+
+  prowlarr_status:
+    headers:
+      X-Api-Key: '__PROWLARR_API_KEY__'
+    metrics:
+      - name: streaming_prowlarr
+        type: object
+        path: '{ @ }'
+        help: Prowlarr instance information
+        labels:
+          version: '{ .version }'
+          instance_name: '{ .instanceName }'
+        values:
+          info: 1
+
+  seerr_status:
+    metrics:
+      - name: streaming_seerr
+        type: object
+        path: '{ @ }'
+        help: Seerr instance information
+        labels:
+          version: '{ .version }'
+        values:
+          info: 1

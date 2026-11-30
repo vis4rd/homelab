@@ -163,6 +163,62 @@ scrape_configs:
       - target_label: __address__
         replacement: json-exporter:7979
 
+  - job_name: sonarr-json-exporter
+    metrics_path: /probe
+    params:
+      module: [sonarr_status]
+    static_configs:
+      - targets: [http://sonarr:8989/api/v3/system/status]
+    relabel_configs:
+      - source_labels: [__address__]
+        target_label: __param_target
+      - source_labels: [__param_target]
+        target_label: instance
+      - target_label: __address__
+        replacement: json-exporter:7979
+
+  - job_name: radarr-json-exporter
+    metrics_path: /probe
+    params:
+      module: [radarr_status]
+    static_configs:
+      - targets: [http://radarr:7878/api/v3/system/status]
+    relabel_configs:
+      - source_labels: [__address__]
+        target_label: __param_target
+      - source_labels: [__param_target]
+        target_label: instance
+      - target_label: __address__
+        replacement: json-exporter:7979
+
+  - job_name: prowlarr-json-exporter
+    metrics_path: /probe
+    params:
+      module: [prowlarr_status]
+    static_configs:
+      - targets: [http://prowlarr:9696/api/v1/system/status]
+    relabel_configs:
+      - source_labels: [__address__]
+        target_label: __param_target
+      - source_labels: [__param_target]
+        target_label: instance
+      - target_label: __address__
+        replacement: json-exporter:7979
+
+  - job_name: seerr-json-exporter
+    metrics_path: /probe
+    params:
+      module: [seerr_status]
+    static_configs:
+      - targets: [http://seerr:5055/api/v1/status]
+    relabel_configs:
+      - source_labels: [__address__]
+        target_label: __param_target
+      - source_labels: [__param_target]
+        target_label: instance
+      - target_label: __address__
+        replacement: json-exporter:7979
+
   - job_name: sabnzbd-exporter
     metrics_path: /metrics
     static_configs:
