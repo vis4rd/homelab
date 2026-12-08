@@ -2,7 +2,7 @@
 # For configuration options and examples, please see:
 # https://gethomepage.dev/configs/services/
 
-- Bookmarks:
+- Daily Bookmarks:
     - Jellyfin:
         name: Movies & Shows
         description: "Private collection of movies and TV shows, available via Jellyfin."
@@ -31,6 +31,184 @@
         icon: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/dreeve.svg
         server: homelab
         container: dreeve
+    - Mealie:
+        name: Cooking Recipes
+        description: "Recipe management and meal planning application."
+        href: http://cooking.home.arpa
+        icon: sh-mealie
+        server: homelab
+        container: mealie
+
+- Overview:
+    - Monitoring:
+        - Main Monitoring Services:
+            - Grafana:
+                name: Metrics & Dashboards - Grafana
+                description: "Metrics visualization and dashboarding tool."
+                href: http://grafana.home.arpa
+                icon: sh-grafana
+                server: homelab
+                container: grafana
+
+    - Management:
+        - Main Management Services:
+            - Dockhand:
+                name: Container Management - Dockhand
+                description: "Web-based container management tool for Docker."
+                href: http://docker.home.arpa
+                icon: sh-dockhand
+                server: homelab
+                container: dockhand
+            - Pihole:
+                name: Local Network DNS & Ad Blocking - Pi-Hole
+                description: "Local network DNS and ad-blocking management service."
+                href: http://dns.home.arpa
+                icon: sh-pi-hole
+                server: homelab
+                container: pihole
+            - Pangolin:
+                name: Remote Access Management - Pangolin
+                description: "Remote access management and edge node provisioning tool."
+                href: http://auth.home.arpa
+                icon: sh-pangolin
+                server: homelab
+                container: newt
+        - Other Management Services:
+            - Caddy:
+                name: Reverse Proxy - Caddy
+                description: "Reverse proxy and web server management tool."
+                icon: sh-caddy
+                server: homelab
+                container: caddy
+                statusStyle: dot
+                # in future this might point to a web Caddy management dashboard
+            - OVH Cloud:
+                name: Public Domain Management - OVH
+                description: "OVH cloud services management and monitoring."
+                href: https://ca.ovh.com/manager/#/hub/
+                icon: sh-ovh
+                server: homelab # WA for invalid HTML element height
+                container: caddy # WA for invalid HTML element height
+                statusStyle: dot
+            - Oracle Cloud:
+                name: VPS Management - Oracle Cloud
+                description: "Oracle cloud services management and monitoring."
+                href: https://www.oracle.com/cloud/sign-in.html
+                icon: sh-oracle
+                server: homelab # WA for invalid HTML element height
+                container: caddy # WA for invalid HTML element height
+                statusStyle: dot
+
+    - Streaming:
+        - Main Streaming Services:
+            - Jellyfin:
+                name: Movies & Shows - Jellyfin
+                description: "Private collection of movies and TV shows, available via Jellyfin."
+                href: http://tv.home.arpa
+                icon: sh-jellyfin
+                server: homelab
+                container: jellyfin
+            - Seerr:
+                name: Media Requests - Seerr
+                description: "Request and manage media requests."
+                href: http://seerr.home.arpa
+                icon: sh-seerr
+                server: homelab
+                container: seerr
+        - Other Streaming Services:
+            - Sonarr:
+                name: TV Show Management - Sonarr
+                description: "TV show management and downloading tool."
+                href: http://sonarr.home.arpa
+                icon: sh-sonarr
+                server: homelab
+                container: sonarr
+                statusStyle: dot
+            - Radarr:
+                name: Movie Management - Radarr
+                description: "Movie management and downloading tool."
+                href: http://radarr.home.arpa
+                icon: sh-radarr
+                server: homelab
+                container: radarr
+                statusStyle: dot
+            - Prowlarr:
+                name: Indexing Management - Prowlarr
+                description: "Usenet indexing management tool."
+                href: http://prowlarr.home.arpa
+                icon: sh-prowlarr
+                server: homelab
+                container: prowlarr
+                statusStyle: dot
+            - Sabnzbd:
+                name: Usenet Downloader - Sabnzbd
+                description: "Usenet downloader service for automatic media grabs."
+                href: http://sabnzbd.home.arpa
+                icon: sh-sabnzbd
+                server: homelab
+                container: sabnzbd
+                statusStyle: dot
+
+    - Storage:
+        - Main Storage Services:
+            - File Browser:
+                name: File Explorer - File Browser
+                description: "Web-based file explorer for managing storage on NAS."
+                href: http://files.home.arpa
+                icon: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/files.svg
+                server: homelab
+                container: filebrowser
+            - Duplicati:
+                name: Backup Management - Duplicati
+                description: "Web-based backup management tool for secure backups."
+                href: http://duplicati.home.arpa
+                icon: sh-duplicati
+                server: homelab
+                container: duplicati
+
+    - Finance:
+        - Main Finance Services:
+            - Firefly III:
+                name: Personal Finance Management - Firefly III
+                description: "Personal finance management and budgeting tool."
+                href: http://finance.home.arpa
+                icon: sh-firefly-iii
+                server: homelab
+                container: fireflyiii
+
+    - Other Applications:
+        - Mealie:
+            name: Recipe Management - Mealie
+            description: "Recipe management and meal planning application."
+            href: http://cooking.home.arpa
+            icon: sh-mealie
+            server: homelab
+            container: mealie
+            statusStyle: dot
+        - Dreeve:
+            name: Sports Statistics - Dreeve
+            description: "Statistics gathering and visualization for Strava."
+            href: http://sport.home.arpa
+            icon: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/dreeve.svg
+            server: homelab
+            container: dreeve
+            statusStyle: dot
+        - Your Spotify:
+            name: Spotify Statistics - Your Spotify
+            description: "Statistics gathering and visualization for Spotify."
+            href: http://spotify.home.arpa
+            icon: sh-spotify
+            server: homelab
+            container: your_spotify
+            statusStyle: dot
+        - Homepage:
+            name: Personal Dashboard - Homepage
+            description: "Personal dashboard for managing and monitoring services."
+            href: http://home.home.arpa
+            icon: sh-homepage
+            server: homelab
+            container: homepage
+            statusStyle: dot
 
 - Services:
     - Homelab:

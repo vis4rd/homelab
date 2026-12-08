@@ -13,16 +13,58 @@ headerStyle: boxedWidgets
 disableIndexing: true
 
 layout:
-  # Daily tab
+  # MARK: Daily tab
   Calendar:
     header: false
     tab: Daily
 
-  Bookmarks:
-    # header: false
+  Daily Bookmarks:
+    header: false
     tab: Daily
 
-  # Services tab
+  # MARK: Overview tab
+  Overview:
+    tab: Overview
+    header: false
+
+    Monitoring:
+      Main Monitoring Services:
+        header: false
+        style: row
+
+    Management:
+      Main Management Services:
+        header: false
+        style: row
+        columns: 3
+      Other Management Services:
+        header: false
+        style: row
+
+    Streaming:
+      Main Streaming Services:
+        header: false
+        style: row
+        columns: 2
+      Other Streaming Services:
+        header: false
+        style: row
+
+    Storage:
+      Main Storage Services:
+        header: false
+        style: row
+        columns: 2
+
+    Finance:
+      Main Finance Services:
+        header: false
+        style: row
+
+    Other Applications:
+      style: row
+
+  # MARK: Services tab
   Services:
     style: row
     columns: 1

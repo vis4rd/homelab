@@ -75,6 +75,7 @@ services:
         envsubst < /templates/wildcard-internal.conf.template > /output/wildcard-internal.conf
     network_mode: host
 
+  # MARK: NEWT (REMOTE ACCESS EDGE NODE)
   newt:
     image: fosrl/newt
     container_name: newt

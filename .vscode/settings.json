@@ -21,5 +21,6 @@
         "editor.tabSize": 4,
         "editor.formatOnSave": true,
         "editor.defaultFormatter": "vscode.json-language-features"
-    }
+    },
+    "yaml.disableSchemaDetection": "**/stacks/apps/homepage/config/*"
 }
