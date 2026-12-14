@@ -1,37 +1,50 @@
-.service:not(:has(.font-bold)):has(.service-stats),
-.service-card:not(:has(.font-bold)):has(.service-stats) {
-    /* Service which:
-       - has a status dot (not text)
-       - can display stats (filters out Calendar widget)
-       ... has the width set to minimum.
-    */
+/*
+   A "minified" service is one with a docker container status rendered as a dot
+   (statusStyle: dot). Homepage always renders `.docker-status` for services
+   with `container:` set; its child is `.rounded-full` (a dot) for the "dot"
+   style and `.font-bold` (a text badge) for the "basic" style. Services without
+   a container reference have no `.docker-status` at all and are left untouched.
+*/
+
+.service:has(.docker-status > .rounded-full),
+.service-card:has(.docker-status > .rounded-full) {
+    /* Service with a docker status dot has the width set to minimum. */
     width: min-content;
     padding-left: 6px;
     padding-right: 6px;
     padding-top: 14px;
     padding-bottom: 14px;
 }
-.service:not(:has(.font-bold)):has(.service-stats) {
+.service:has(.docker-status > .rounded-full) {
     /* Override padding for service container element. */
     padding: 0;
 }
 
-.service-card:not(:has(.font-bold)) .docker-status,
-.service-card:not(:has(.font-bold)) .service-title-text {
-    /* Status dot and title text for service which:
-       - has a status dot (not text)
-       ... are hidden completely.
-    */
+.service-card:has(.docker-status > .rounded-full) .docker-status,
+.service-card:has(.docker-status > .rounded-full) .service-title-text {
+    /* Status dot and title text of a service with a docker status dot
+       are hidden completely. */
     display: none;
 }
 
-.services-list:not(:has(.font-bold)):has(.service-stats) {
-    /* List of services which:
-       - have a status dot (not text)
-       - can display stats (filters out Calendar widget)
-       ... are displayed in a row, aligned to the left.
-    */
+.services-list:has(.docker-status > .rounded-full):not(:has(.docker-status > .font-bold, .service-tags:empty)) {
+    /* List which:
+       - has a service with a docker status dot
+       - has no service with a docker status text badge
+       - has no service without any status tags (e.g. no container referenced)
+       ... is displayed in a row, aligned to the left.
+       Note: `:has()` cannot be nested, so "every service has a dot" is
+       expressed by excluding the other kinds of services instead. */
     display: flex;
     justify-content: flex-start;
     gap: 0.5rem;
+}
+
+.subgroup + .subgroup:not(:has(.service-group-name)) {
+    /* Headerless subgroup following another subgroup:
+       service cards already have a bottom margin (mb-2), and the subgroups
+       container adds its own gap (gap-2) on top of it, doubling the spacing.
+       Pull the subgroup up by that gap, so the spacing between subgroups
+       matches the spacing between services within a single list. */
+    margin-top: -0.5rem;
 }

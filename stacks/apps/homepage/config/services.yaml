@@ -39,7 +39,7 @@
         server: homelab
         container: mealie
 
-- Overview:
+- All:
     - Monitoring:
         - Main Monitoring Services:
             - Grafana:
@@ -73,6 +73,21 @@
                 icon: sh-pangolin
                 server: homelab
                 container: newt
+            - Modem:
+                name: Local Modem Admin Panel
+                description: "Administration panel for the local modem."
+                href: http://modem.home.arpa
+                icon: mdi-printer-pos-network-#ffffff
+            - Router:
+                name: Local Router Admin Panel
+                description: "Administration panel for the local router."
+                href: http://router.home.arpa
+                icon: mdi-router-wireless-#ffffff
+            - NAS:
+                name: Local NAS Admin Panel
+                description: "Administration panel for the local NAS."
+                href: http://nas.home.arpa
+                icon: mdi-nas-#ffffff
         - Other Management Services:
             - Caddy:
                 name: Reverse Proxy - Caddy

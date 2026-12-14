@@ -16,15 +16,15 @@ layout:
   # MARK: Daily tab
   Calendar:
     header: false
-    tab: Daily
+    tab: "[ DAILY ]"
 
   Daily Bookmarks:
     header: false
-    tab: Daily
+    tab: "[ DAILY ]"
 
-  # MARK: Overview tab
-  Overview:
-    tab: Overview
+  # MARK: All tab
+  All:
+    tab: "[ ALL ]"
     header: false
 
     Monitoring:
@@ -69,7 +69,7 @@ layout:
     style: row
     columns: 1
     header: false
-    tab: Services
+    tab: "[ INSIGHTS ]"
 
     Homelab:
       style: row
@@ -81,4 +81,4 @@ layout:
   Documentation:
     style: row
     columns: 2
-    tab: Services
+    tab: "[ INSIGHTS ]"

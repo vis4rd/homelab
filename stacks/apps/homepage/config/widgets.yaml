@@ -6,10 +6,6 @@
     disk: /app/config
     uptime: true
 
-- search:
-    provider: duckduckgo
-    target: _blank
-
 - openmeteo:
     label: Katowice
     latitude: 50.1552
