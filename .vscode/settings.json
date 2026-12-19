@@ -22,5 +22,13 @@
         "editor.formatOnSave": true,
         "editor.defaultFormatter": "vscode.json-language-features"
     },
-    "yaml.disableSchemaDetection": "**/stacks/apps/homepage/config/*"
+    "[dotenv]": {
+        "files.trimFinalNewlines": true,
+        "files.trimTrailingWhitespace": true,
+        "files.insertFinalNewline": false
+    },
+    "yaml.disableSchemaDetection": "**/stacks/apps/homepage/config/*",
+    "files.associations": {
+        "**/secrets/*.secret.txt": "dotenv"
+    }
 }

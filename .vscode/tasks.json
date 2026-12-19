@@ -15,6 +15,34 @@
                 "id": "refresh",
                 "color": "terminal.ansiYellow"
             }
+        },
+        {
+            "label": "Check Secrets Permissions",
+            "detail": "Verify secrets/ (dirs 700) and the secret files in it (600) are owner-only",
+            "type": "shell",
+            "command": "sh scripts/check-secrets-permissions.sh",
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [],
+            "icon": {
+                "id": "shield",
+                "color": "terminal.ansiGreen"
+            }
+        },
+        {
+            "label": "Fix Secrets Permissions",
+            "detail": "chmod secrets/ (dirs 700) and the secret files in it (600)",
+            "type": "shell",
+            "command": "sh scripts/check-secrets-permissions.sh --fix",
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "problemMatcher": [],
+            "icon": {
+                "id": "wrench",
+                "color": "terminal.ansiRed"
+            }
         }
     ],
     "presentation": {
