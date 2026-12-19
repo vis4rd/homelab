@@ -5,29 +5,38 @@ services:
     image: ghcr.io/gethomepage/homepage:v1.12.3
     container_name: homepage
     restart: unless-stopped
-    env_file:
-      - ../management/.env
-      - ./.env
     environment:
       # https://gethomepage.dev/installation/#homepage_allowed_hosts
       HOMEPAGE_ALLOWED_HOSTS: 192.168.2.2:3000,home.home.arpa,home.homelab.local
-
-      # Required fields in './.env':
-      # HOMEPAGE_VAR_PIHOLE_KEY                       = Pi-Hole widget API key
-      # HOMEPAGE_VAR_GOOGLE_CALENDAR_ICAL_PRIVATE_URL = Calendar widget
-      # HOMEPAGE_VAR_MINECRAFT_SERVER_IP              = Minecraft server widget
-      # HOMEPAGE_VAR_JELLYFIN_API_KEY                 = Jellyfin widget API key
-      # HOMEPAGE_VAR_TAILSCALE_ACCESS_TOKEN           = Tailscale widget access token
-      # HOMEPAGE_VAR_SONARR_API_KEY                   = Sonarr widget API key
-      # HOMEPAGE_VAR_RADARR_API_KEY                   = Radarr widget API key
-      # HOMEPAGE_VAR_PROWLARR_API_KEY                 = Prowlarr widget API key
-      # HOMEPAGE_VAR_JELLYSEERR_API_KEY               = Jellyseerr widget API key
-      # HOMEPAGE_VAR_SABNZBD_API_KEY                  = Sabnzbd widget API key
-      # HOMEPAGE_VAR_DOCKHAND_USERNAME                = Dockhand username
-      # HOMEPAGE_VAR_DOCKHAND_PASSWORD                = Dockhand password
-      # HOMEPAGE_VAR_YOURSPOTIFY_KEY                  = YourSpotify widget API key
-      # HOMEPAGE_VAR_FIREFLY_III_ACCESS_TOKEN         = Firefly III widget access token
-      # HOMEPAGE_VAR_MEALIE_API_TOKEN                 = Mealie widget API token
+      HOMEPAGE_FILE_DOCKHAND_PASSWORD: /run/secrets/dockhand_password
+      HOMEPAGE_FILE_DOCKHAND_USERNAME: /run/secrets/dockhand_username
+      HOMEPAGE_FILE_FIREFLY_III_ACCESS_TOKEN: /run/secrets/firefly_iii_access_token
+      HOMEPAGE_FILE_GOOGLE_CALENDAR_ICAL_PRIVATE_URL: /run/secrets/google_calendar_ical_private_url
+      HOMEPAGE_FILE_JELLYFIN_API_KEY: /run/secrets/jellyfin_api_key
+      HOMEPAGE_FILE_MEALIE_API_TOKEN: /run/secrets/mealie_api_token
+      HOMEPAGE_FILE_MINECRAFT_SERVER_IP: /run/secrets/minecraft_server_ip
+      HOMEPAGE_FILE_PIHOLE_KEY: /run/secrets/pihole_key
+      HOMEPAGE_FILE_PROWLARR_API_KEY: /run/secrets/prowlarr_api_key
+      HOMEPAGE_FILE_RADARR_API_KEY: /run/secrets/radarr_api_key
+      HOMEPAGE_FILE_SABNZBD_API_KEY: /run/secrets/sabnzbd_api_key
+      HOMEPAGE_FILE_SEERR_API_KEY: /run/secrets/seerr_api_key
+      HOMEPAGE_FILE_SONARR_API_KEY: /run/secrets/sonarr_api_key
+      HOMEPAGE_FILE_YOURSPOTIFY_KEY: /run/secrets/yourspotify_key
+    secrets:
+      - dockhand_password
+      - dockhand_username
+      - firefly_iii_access_token
+      - google_calendar_ical_private_url
+      - jellyfin_api_key
+      - mealie_api_token
+      - minecraft_server_ip
+      - pihole_key
+      - prowlarr_api_key
+      - radarr_api_key
+      - sabnzbd_api_key
+      - seerr_api_key
+      - sonarr_api_key
+      - yourspotify_key
     ports:
       - 3000:3000
     volumes:
@@ -189,3 +198,33 @@ volumes:
     name: your_spotify_db
   mealie_data:
     name: mealie_data
+
+secrets:
+  dockhand_password:
+    file: ../../secrets/dockhand_password.secret.txt
+  dockhand_username:
+    file: ../../secrets/dockhand_username.secret.txt
+  firefly_iii_access_token:
+    file: ../../secrets/firefly_iii_access_token.secret.txt
+  google_calendar_ical_private_url:
+    file: ../../secrets/google_calendar_ical_private_url.secret.txt
+  jellyfin_api_key:
+    file: ../../secrets/jellyfin_api_key.secret.txt
+  mealie_api_token:
+    file: ../../secrets/mealie_api_token.secret.txt
+  minecraft_server_ip:
+    file: ../../secrets/minecraft_server_ip.secret.txt
+  pihole_key:
+    file: ../../secrets/pihole_key.secret.txt
+  prowlarr_api_key:
+    file: ../../secrets/prowlarr_api_key.secret.txt
+  radarr_api_key:
+    file: ../../secrets/radarr_api_key.secret.txt
+  sabnzbd_api_key:
+    file: ../../secrets/sabnzbd_api_key.secret.txt
+  seerr_api_key:
+    file: ../../secrets/seerr_api_key.secret.txt
+  sonarr_api_key:
+    file: ../../secrets/sonarr_api_key.secret.txt
+  yourspotify_key:
+    file: ../../secrets/yourspotify_key.secret.txt
