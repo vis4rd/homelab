@@ -23,9 +23,9 @@
     tls {
         dns ovh {
             endpoint ovh-ca
-            application_key {env.OVH_APPLICATION_KEY}
-            application_secret {env.OVH_APPLICATION_SECRET}
-            consumer_key {env.OVH_CONSUMER_KEY}
+			application_key {file./run/secrets/ovh_application_key}
+            application_secret {file./run/secrets/ovh_application_secret}
+            consumer_key {file./run/secrets/ovh_consumer_key}
         }
     }
 }

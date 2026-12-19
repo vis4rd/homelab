@@ -13,12 +13,13 @@ services:
       - "443:443"
       - "443:443/udp"
     env_file:
-      - ./.env
-      # Required fields in './.env':
-      # OVH_APPLICATION_KEY    = Generated in OVH dashboard, required for TLS challenge (HTTPS).
-      # OVH_APPLICATION_SECRET = Generated in OVH dashboard, required for TLS challenge (HTTPS).
-      # OVH_CONSUMER_KEY       = Generated in OVH dashboard, required for TLS challenge (HTTPS).
+      - ./caddy/.env
+      # Required fields in './caddy/.env':
       # EXTERNAL_DOMAIN        = The domain used for SSL and external access.
+    secrets:
+      - ovh_application_key
+      - ovh_application_secret
+      - ovh_consumer_key
     volumes:
       - ./caddy/config:/etc/caddy
       - ./caddy/logs:/logs
@@ -122,3 +123,11 @@ volumes:
     name: pihole_config
   newt_data:
     name: newt_data
+
+secrets:
+  ovh_application_key:
+    file: ../../secrets/ovh_application_key.secret.txt
+  ovh_application_secret:
+    file: ../../secrets/ovh_application_secret.secret.txt
+  ovh_consumer_key:
+    file: ../../secrets/ovh_consumer_key.secret.txt
