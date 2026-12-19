@@ -46,7 +46,7 @@ services:
     networks:
       - frontend
 
-  # MARK: STATISTICS FOR STRAVA
+  # MARK: DREEVE
   dreeve:
     image: robiningelbrecht/dreeve:v5.3.2
     container_name: dreeve
@@ -116,27 +116,27 @@ services:
     container_name: your_spotify
     restart: unless-stopped
     env_file:
-      - ./.env
+      - ./your_spotify/.env
+      # Required fields in './your_spotify/.env':
+      # EXTERNAL_DOMAIN  = The domain used for OAuth2 callback and SSL.
+      # APP_URL          = The URL used for OAuth2 callback and SSL.
+      # CORS             = The allowed origins for CORS requests (comma-separated).
     environment:
       TZ: Europe/Warsaw
       PUID: 1000
       PGID: 1000
-      APP_URL: "https://yourspotify.${EXTERNAL_DOMAIN}"
-      CORS: "https://yourspotify.${EXTERNAL_DOMAIN}"
       MONGO_ENDPOINT: mongodb://your_spotify_db:27017/your_spotify
       LOG_LEVEL: debug
-
-      # Required fields in './.env':
-      # SPOTIFY_PUBLIC   = Obtained on spotify.dev
-      # SPOTIFY_SECRET   = Obtained on spotify.dev
-      # EXTERNAL_DOMAIN  = The domain used for OAuth2 callback and SSL.
+      FILE__SPOTIFY_PUBLIC: /run/secrets/spotify_public_token
+      FILE__SPOTIFY_SECRET: /run/secrets/spotify_secret_token
+    secrets:
+      - spotify_public_token
+      - spotify_secret_token
     depends_on:
       - your_spotify_db
     networks:
       frontend:
       your_spotify_net:
-      external_access_net:
-        ipv4_address: 172.24.0.10
 
   your_spotify_db:
     image: mongo:6
@@ -153,7 +153,7 @@ services:
     container_name: mealie
     restart: unless-stopped
     # ports:
-    #     - "9925:9000" #
+    #     - "9925:9000"
     deploy:
       resources:
         limits:
@@ -226,5 +226,9 @@ secrets:
     file: ../../secrets/seerr_api_key.secret.txt
   sonarr_api_key:
     file: ../../secrets/sonarr_api_key.secret.txt
+  spotify_public_token:
+    file: ../../secrets/spotify_public_token.secret.txt
+  spotify_secret_token:
+    file: ../../secrets/spotify_secret_token.secret.txt
   yourspotify_key:
     file: ../../secrets/yourspotify_key.secret.txt
