@@ -84,17 +84,16 @@ services:
       - ./newt/.env
       # Required fields in './newt/.env':
       # EXTERNAL_DOMAIN       = The domain used for SSL and external access.
-      # PANGOLIN_ENDPOINT     = Full URL to the Pangolin admin dashboard.
-      # NEWT_PROVISIONING_KEY = Site provisioning key created in Pangolin admin dashboard.
     environment:
       # Docs: https://docs.pangolin.net/manage/sites/configure-site
       NEWT_NAME: Homelab Center
-      PROVISIONING_BLUEPRINT_FILE: /var/config/provisioning-blueprint.yaml
       DISABLE_SSH: true
       DISABLE_CLIENTS: true
+      CONFIG_FILE: /run/secrets/newt_config
       # LOG_LEVEL: DEBUG
+    secrets:
+      - newt_config
     volumes:
-      - ./newt/config:/var/config
       - newt_data:/root/.config/newt-client
     networks:
       - external_access_net
@@ -132,3 +131,5 @@ secrets:
     file: ../../secrets/ovh_consumer_key.secret.txt
   pihole_web_password:
     file: ../../secrets/pihole_web_password.secret.txt
+  newt_config:
+    file: ../../secrets/newt_config.secret.json
