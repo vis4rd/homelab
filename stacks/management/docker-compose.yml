@@ -41,14 +41,13 @@ services:
       - 53:53/udp # DNS UDP
       - 82:80/tcp # HTTP access to admin dashboard
       - 444:443/tcp # HTTPS access to admin dashboard
-    env_file:
-      - ./.env
-      # Required fields in './.env':
-      # FTLCONF_webserver_api_password = Password for the admin dashboard, required for API access.
     environment:
       TZ: Europe/Warsaw
       FTLCONF_dns_listeningMode: 'ALL'
       FTLCONF_misc_etc_dnsmasq_d: 'true'
+      WEBPASSWORD_FILE: /run/secrets/pihole_web_password
+    secrets:
+      - pihole_web_password
     volumes:
       - pihole_data:/etc/pihole
       - pihole_config:/etc/dnsmasq.d
@@ -131,3 +130,5 @@ secrets:
     file: ../../secrets/ovh_application_secret.secret.txt
   ovh_consumer_key:
     file: ../../secrets/ovh_consumer_key.secret.txt
+  pihole_web_password:
+    file: ../../secrets/pihole_web_password.secret.txt
