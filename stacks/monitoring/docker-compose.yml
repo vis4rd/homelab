@@ -85,20 +85,16 @@ services:
     container_name: sabnzbd-exporter
     restart: unless-stopped
     command: ["sabnzbd"]
-    env_file:
-      - ./sabnzbd-exporter/.env
-      # Required field in './sabnzbd-exporter/.env':
-      # API_KEY = SABnzbd API key used by Exportarr
+    user: 1000:1000
     environment:
       PORT: 9711
       URL: http://sabnzbd:8080
+      API_KEY_FILE: /run/secrets/sabnzbd_api_key
+      DISABLE_ALBUM_METRICS: true
+    secrets:
+      - sabnzbd_api_key
     networks:
       - frontend
-    healthcheck:
-      test: ["CMD", "wget", "-qO-", "http://localhost:9711/metrics"]
-      interval: 30s
-      timeout: 5s
-      retries: 3
 
   # MARK: PROMETHEUS (METRICS STORAGE)
   prometheus:
@@ -204,3 +200,5 @@ secrets:
     file: ../../secrets/radarr_api_key.secret.txt
   prowlarr_api_key:
     file: ../../secrets/prowlarr_api_key.secret.txt
+  sabnzbd_api_key:
+    file: ../../secrets/sabnzbd_api_key.secret.txt
