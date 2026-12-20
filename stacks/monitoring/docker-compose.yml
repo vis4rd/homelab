@@ -124,14 +124,14 @@ services:
     image: grafana/grafana:13.3.0
     container_name: grafana
     restart: unless-stopped
-    env_file:
-      - ./grafana/.env
-      # Required fields in './grafana/.env':
-      # GF_SECURITY_ADMIN_USER     = Username for the admin user
-      # GF_SECURITY_ADMIN_PASSWORD = Password for the admin user
     environment:
       GF_SERVER_ROOT_URL: http://grafana.home.arpa
       GF_USERS_ALLOW_SIGN_UP: "false"
+      GF_SECURITY_ADMIN_USER__FILE: /run/secrets/grafana_security_admin_user
+      GF_SECURITY_ADMIN_PASSWORD__FILE: /run/secrets/grafana_security_admin_password
+    secrets:
+      - grafana_security_admin_user
+      - grafana_security_admin_password
     volumes:
       - grafana_data:/var/lib/grafana
       - ./grafana/config/provisioning:/etc/grafana/provisioning:ro
@@ -192,6 +192,10 @@ networks:
     external: true
 
 secrets:
+  grafana_security_admin_user:
+    file: ../../secrets/grafana_security_admin_user.secret.txt
+  grafana_security_admin_password:
+    file: ../../secrets/grafana_security_admin_password.secret.txt
   jellyfin_api_key:
     file: ../../secrets/jellyfin_api_key.secret.txt
   sonarr_api_key:
