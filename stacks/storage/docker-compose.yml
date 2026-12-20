@@ -48,4 +48,4 @@ volumes:
 
 secrets:
   duplicati_secrets:
-    file: ./duplicati/secrets.json
+    file: ../../secrets/duplicati_config.secret.json
