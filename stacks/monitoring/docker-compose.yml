@@ -42,13 +42,12 @@ services:
     image: quay.io/prometheuscommunity/json-exporter:v0.8.0
     container_name: json-exporter
     restart: unless-stopped
-    env_file:
-      - ./json-exporter/.env
-      # Required fields in './json-exporter/.env':
-      # JELLYFIN_API_KEY = Jellyfin API key used by the JSON exporter
-      # SONARR_API_KEY   = Sonarr API key used to read system status/version
-      # RADARR_API_KEY   = Radarr API key used to read system status/version
-      # PROWLARR_API_KEY = Prowlarr API key used to read system status/version
+    user: "1000:1000"
+    secrets:
+      - jellyfin_api_key
+      - sonarr_api_key
+      - radarr_api_key
+      - prowlarr_api_key
     volumes:
       - ./json-exporter/config:/config:ro
     entrypoint:
@@ -194,3 +193,13 @@ networks:
   frontend:
     name: frontend
     external: true
+
+secrets:
+  jellyfin_api_key:
+    file: ../../secrets/jellyfin_api_key.secret.txt
+  sonarr_api_key:
+    file: ../../secrets/sonarr_api_key.secret.txt
+  radarr_api_key:
+    file: ../../secrets/radarr_api_key.secret.txt
+  prowlarr_api_key:
+    file: ../../secrets/prowlarr_api_key.secret.txt

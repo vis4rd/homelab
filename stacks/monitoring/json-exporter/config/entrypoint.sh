@@ -1,16 +1,25 @@
 #!/bin/sh
 set -eu
 
-: "${JELLYFIN_API_KEY:?JELLYFIN_API_KEY is required}"
-: "${SONARR_API_KEY:?SONARR_API_KEY is required}"
-: "${RADARR_API_KEY:?RADARR_API_KEY is required}"
-: "${PROWLARR_API_KEY:?PROWLARR_API_KEY is required}"
+read_secret() {
+  file="/run/secrets/$1"
+  [ -s "$file" ] || { echo "Secret $1 is missing or empty" >&2; exit 1; }
+  cat "$file"
+}
 
-awk -v jf="$JELLYFIN_API_KEY" -v so="$SONARR_API_KEY" -v ra="$RADARR_API_KEY" -v pr="$PROWLARR_API_KEY" '{
-  gsub("__JELLYFIN_API_KEY__", jf)
-  gsub("__SONARR_API_KEY__", so)
-  gsub("__RADARR_API_KEY__", ra)
-  gsub("__PROWLARR_API_KEY__", pr)
+JELLYFIN_API_KEY=$(read_secret jellyfin_api_key)
+SONARR_API_KEY=$(read_secret sonarr_api_key)
+RADARR_API_KEY=$(read_secret radarr_api_key)
+PROWLARR_API_KEY=$(read_secret prowlarr_api_key)
+
+# Pass secrets via the environment (not -v) so values with backslashes are not mangled by awk
+export JELLYFIN_API_KEY SONARR_API_KEY RADARR_API_KEY PROWLARR_API_KEY
+
+awk '{
+  gsub("__JELLYFIN_API_KEY__", ENVIRON["JELLYFIN_API_KEY"])
+  gsub("__SONARR_API_KEY__", ENVIRON["SONARR_API_KEY"])
+  gsub("__RADARR_API_KEY__", ENVIRON["RADARR_API_KEY"])
+  gsub("__PROWLARR_API_KEY__", ENVIRON["PROWLARR_API_KEY"])
   print
 }' /config/config.yml.template > /tmp/config.yml
 
