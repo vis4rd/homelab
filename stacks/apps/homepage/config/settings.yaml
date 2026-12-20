@@ -64,7 +64,7 @@ layout:
     Other Applications:
       style: row
 
-  # MARK: Services tab
+  # MARK: Insights tab
   Insights:
     style: row
     columns: 1
@@ -92,6 +92,18 @@ layout:
           style: row
           columns: 2
           header: false
+
+    Streaming:
+      style: row
+      columns: 2
+
+      Streaming Left Side:
+        style: column
+        header: false
+
+      Streaming Right Side:
+        style: column
+        header: false
 
     External:
 
