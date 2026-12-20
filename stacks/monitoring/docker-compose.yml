@@ -63,18 +63,19 @@ services:
 
   # MARK: JELLYFIN EXPORTER
   jellyfin-exporter:
-    image: rebelcore/jellyfin-exporter:v1.6.0
+    image: rebelcore/jellyfin-exporter:v1.6.1
     container_name: jellyfin-exporter
     restart: unless-stopped
+    user: 1000:1000
     command:
       - '--jellyfin.address=http://jellyfin:8096'
       - '--collector.activity'
       - '--collector.tasks'
       - '--collector.transcoding'
-    env_file:
-      - ./jellyfin-exporter/.env
-      # Required field in './jellyfin-exporter/.env':
-      # JELLYFIN_TOKEN = Jellyfin API key used by the exporter
+    environment:
+      JELLYFIN_TOKEN_FILE: /run/secrets/jellyfin_api_key
+    secrets:
+      - jellyfin_api_key
     networks:
       - frontend
 
