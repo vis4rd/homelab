@@ -40,7 +40,17 @@ http://router.home.arpa {
 }
 
 http://nas.home.arpa {
-	reverse_proxy 192.168.2.3
+	# Glances on the NAS, available under /glances
+	redir /glances /glances/
+
+	handle_path /glances/* {
+		reverse_proxy 192.168.2.3:61208
+	}
+
+	# Everything else goes to the NAS web UI
+	handle {
+		reverse_proxy 192.168.2.3
+	}
 }
 
 http://home.home.arpa {

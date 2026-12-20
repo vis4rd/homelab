@@ -11,6 +11,7 @@ services:
       - ./filebrowser/config:/home/filebrowser/config
       - /mnt/nas/media:/srv/media
       - /mnt/nas/streaming:/srv/streaming
+      - /mnt/nas/meta:/srv/meta
     environment:
       FILEBROWSER_CONFIG: config/config.yaml
     networks:

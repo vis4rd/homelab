@@ -5,6 +5,19 @@
 - resources:
     disk: /app/config
     uptime: true
+    cputemp: true
+    label: Homelab
+
+- glances:
+    url: http://192.168.2.3:61208
+    version: 5
+    uptime: true
+    cpu: false
+    mem: false
+    cputemp: true
+    disk:
+      - /mnt/nas/main-storage
+    label: NAS
 
 - openmeteo:
     label: Katowice

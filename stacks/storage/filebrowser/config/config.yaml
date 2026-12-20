@@ -11,6 +11,10 @@ server:
       name: Streaming
       config:
         defaultEnabled: true
+    - path: "/srv/meta"
+      name: Meta
+      config:
+        defaultEnabled: true
   maxArchiveSize: 50 # maxiumum pre-archive size users are allowed to download at once.
 
 auth:

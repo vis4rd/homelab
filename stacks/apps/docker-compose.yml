@@ -2,12 +2,12 @@ services:
 
   # MARK: HOMEPAGE
   homepage:
-    image: ghcr.io/gethomepage/homepage:v1.12.3
+    image: ghcr.io/gethomepage/homepage:v2.10
     container_name: homepage
     restart: unless-stopped
     environment:
       # https://gethomepage.dev/installation/#homepage_allowed_hosts
-      HOMEPAGE_ALLOWED_HOSTS: 192.168.2.2:3000,home.home.arpa,home.homelab.local
+      HOMEPAGE_ALLOWED_HOSTS: 192.168.2.2:3000,homepage:3000,home.home.arpa
       HOMEPAGE_FILE_DOCKHAND_PASSWORD: /run/secrets/dockhand_password
       HOMEPAGE_FILE_DOCKHAND_USERNAME: /run/secrets/dockhand_username
       HOMEPAGE_FILE_FIREFLY_III_ACCESS_TOKEN: /run/secrets/firefly_iii_access_token
@@ -15,7 +15,7 @@ services:
       HOMEPAGE_FILE_JELLYFIN_API_KEY: /run/secrets/jellyfin_api_key
       HOMEPAGE_FILE_MEALIE_API_TOKEN: /run/secrets/mealie_api_token
       HOMEPAGE_FILE_MINECRAFT_SERVER_IP: /run/secrets/minecraft_server_ip
-      HOMEPAGE_FILE_PIHOLE_KEY: /run/secrets/pihole_key
+      HOMEPAGE_FILE_PIHOLE_KEY: /run/secrets/pihole_web_password
       HOMEPAGE_FILE_PROWLARR_API_KEY: /run/secrets/prowlarr_api_key
       HOMEPAGE_FILE_RADARR_API_KEY: /run/secrets/radarr_api_key
       HOMEPAGE_FILE_SABNZBD_API_KEY: /run/secrets/sabnzbd_api_key
@@ -30,7 +30,7 @@ services:
       - jellyfin_api_key
       - mealie_api_token
       - minecraft_server_ip
-      - pihole_key
+      - pihole_web_password
       - prowlarr_api_key
       - radarr_api_key
       - sabnzbd_api_key
@@ -214,8 +214,8 @@ secrets:
     file: ../../secrets/mealie_api_token.secret.txt
   minecraft_server_ip:
     file: ../../secrets/minecraft_server_ip.secret.txt
-  pihole_key:
-    file: ../../secrets/pihole_key.secret.txt
+  pihole_web_password:
+    file: ../../secrets/pihole_web_password.secret.txt
   prowlarr_api_key:
     file: ../../secrets/prowlarr_api_key.secret.txt
   radarr_api_key:
