@@ -65,7 +65,7 @@ layout:
       style: row
 
   # MARK: Services tab
-  Services:
+  Insights:
     style: row
     columns: 1
     header: false
@@ -75,6 +75,23 @@ layout:
       style: row
       columns: 3
       useEqualHeights: true
+
+    NAS:
+      style: row
+      columns: 2
+
+      NAS Left Side:
+        style: column
+        header: false
+
+      NAS Right Side:
+        style: column
+        header: false
+
+        NAS Links:
+          style: row
+          columns: 2
+          header: false
 
     External:
 

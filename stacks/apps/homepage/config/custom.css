@@ -40,11 +40,26 @@
     gap: 0.5rem;
 }
 
-.subgroup + .subgroup:not(:has(.service-group-name)) {
-    /* Headerless subgroup following another subgroup:
-       service cards already have a bottom margin (mb-2), and the subgroups
-       container adds its own gap (gap-2) on top of it, doubling the spacing.
-       Pull the subgroup up by that gap, so the spacing between subgroups
-       matches the spacing between services within a single list. */
+/*
+   Service cards already have a bottom margin (mb-2), and the subgroups
+   container adds its own gap (gap-2) on top of it, doubling the spacing
+   between headerless subgroups. The two rules below cancel that gap, so the
+   spacing between subgroups matches the spacing between services within
+   a single list. The subgroups container is `flex flex-col` when the parent
+   group has the default (column) style, and a `grid grid-cols-*` when the
+   parent group has `style: row`.
+*/
+
+.flex-col > .subgroup + .subgroup:not(:has(.service-group-name)) {
+    /* Column layout: subgroups are stacked vertically, so pulling a headerless
+       subgroup up by the gap only affects the spacing to the one above it. */
     margin-top: -0.5rem;
+}
+
+div:has(> .subgroup):not(.flex-col, :has(> .subgroup .service-group-name)) {
+    /* Row (grid) layout with only headerless subgroups: subgroups placed next
+       to each other share a row, so a negative margin on just some of them
+       would misalign the row. Remove the row gap instead, which only affects
+       the spacing between rows and keeps every row level. */
+    row-gap: 0;
 }

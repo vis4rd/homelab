@@ -2,7 +2,7 @@ services:
 
   # MARK: GLANCES (HOST MONITORING)
   glances:
-    image: nicolargo/glances:4.5.8-full
+    image: nicolargo/glances:ubuntu-4.5.8-full
     container_name: glances
     restart: unless-stopped
     pid: host
@@ -12,15 +12,22 @@ services:
     volumes:
       - ./glances/config:/etc/glances:ro
     healthcheck:
-      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:61208/api/4/status"]
+      test: ["CMD", "curl", "-fsS", "-o", "/dev/null", "http://127.0.0.1:61208/api/4/status"]
       interval: 30s
       timeout: 5s
       retries: 3
     networks:
       - frontend
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
 
   glances-exporter:
-    image: nicolargo/glances:4.5.8-full
+    image: nicolargo/glances:ubuntu-4.5.8-full
     container_name: glances-exporter
     restart: unless-stopped
     pid: host
@@ -30,12 +37,19 @@ services:
     volumes:
       - ./glances/config:/etc/glances:ro
     healthcheck:
-      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:9091/"]
+      test: ["CMD", "curl", "-fsS", "-o", "/dev/null", "http://127.0.0.1:61208/api/4/status"]
       interval: 30s
       timeout: 5s
       retries: 3
     networks:
       - frontend
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
 
   # MARK: JELLYFIN JSON EXPORTER
   json-exporter:

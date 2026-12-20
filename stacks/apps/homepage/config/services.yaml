@@ -225,181 +225,243 @@
             container: homepage
             statusStyle: dot
 
-- Services:
-    - Homelab:
-        - Homepage:
-            href: http://home.home.arpa
-            icon: sh-homepage
-            server: homelab
-            container: homepage
-        - Dockhand:
-            href: http://docker.home.arpa
-            icon: sh-dockhand
-            server: homelab
-            container: dockhand
-            widget:
-              type: dockhand
-              url: http://dockhand:3000
-              # environment: local # optional: name or id; aggregates all when omitted
-              username: "{{HOMEPAGE_FILE_DOCKHAND_USERNAME}}"
-              password: "{{HOMEPAGE_FILE_DOCKHAND_PASSWORD}}"
-        - Glances:
-            href: http://glances.home.arpa
-            icon: sh-glances
-            server: homelab
-            widgets:
-              - type: glances
-                url: http://glances:61208
-                version: 4
-                metric: cpu
-              - type: glances
-                url: http://glances:61208
-                version: 4
-                metric: memory
-        - Grafana:
-            href: http://grafana.home.arpa
-            icon: sh-grafana
-            server: homelab
-            container: grafana
-        - Prometheus:
-            href: http://prometheus.home.arpa
-            icon: sh-prometheus
-            server: homelab
-            container: prometheus
-        - Pi-Hole:
-            href: http://dns.home.arpa
-            icon: sh-pi-hole
-            server: homelab
-            container: pihole
-            widget:
-              type: pihole
-              url: http://pihole:80
-              version: 6
-              key: "{{HOMEPAGE_FILE_PIHOLE_KEY}}"
-              fields: ["queries", "blocked"]
-        - File Browser:
-            href: http://files.home.arpa
-            icon: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/files.svg
-            server: homelab
-            container: filebrowser
-            # widget: # incompatible with File Browser Quantum
-            #   type: filebrowser
-            #   url: http://filebrowser:80
-        - Caddy:
-            icon: sh-caddy
-            server: homelab
-            container: caddy
-            widgets:
-              - type: caddy
-                url: http://caddy:2019
-        - Jellyfin:
-            href: http://tv.home.arpa
-            icon: sh-jellyfin
-            server: homelab
-            container: jellyfin
-            widget:
-              type: jellyfin
-              url: http://jellyfin:8096
-              key: "{{HOMEPAGE_FILE_JELLYFIN_API_KEY}}"
-              version: 2
-              enableBlocks: true
-              enableNowPlaying: true
-              enableUser: true
-              enableMediaControl: false
-              showEpisodeNumber: true
-              expandOneStreamToTwoRows: false
-        - Dreeve:
-            href: http://sport.home.arpa
-            icon: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/dreeve.svg
-            server: homelab
-            container: dreeve
-        - Your Spotify:
-            href: http://spotify.home.arpa
-            icon: sh-spotify
-            server: homelab
-            container: your_spotify
-            widget:
-              type: yourspotify
-              url: http://your_spotify:8080
-              key: "{{HOMEPAGE_FILE_YOURSPOTIFY_KEY}}"
-              interval: month
-        - Sonarr:
-            href: http://sonarr.home.arpa
-            icon: sh-sonarr
-            server: homelab
-            container: sonarr
-            widget:
-              type: sonarr
-              url: http://sonarr:8989
-              key: "{{HOMEPAGE_FILE_SONARR_API_KEY}}"
-              enableQueue: true # optional, defaults to false
-        - Radarr:
-            href: http://radarr.home.arpa
-            icon: sh-radarr
-            server: homelab
-            container: radarr
-            widget:
-              type: radarr
-              url: http://radarr:7878
-              key: "{{HOMEPAGE_FILE_RADARR_API_KEY}}"
-              enableQueue: true # optional, defaults to false
-        - Prowlarr:
-            href: http://prowlarr.home.arpa
-            icon: sh-prowlarr
-            server: homelab
-            container: prowlarr
-            widget:
-              type: prowlarr
-              url: http://prowlarr:9696
-              key: "{{HOMEPAGE_FILE_PROWLARR_API_KEY}}"
-        - Seerr:
-            href: http://seerr.home.arpa
-            icon: sh-seerr
-            server: homelab
-            container: seerr
-            widget:
-              type: seerr
-              url: http://seerr:5055
-              key: "{{HOMEPAGE_FILE_SEERR_API_KEY}}"
-        - Sabnzbd:
-            href: http://sabnzbd.home.arpa
-            icon: sh-sabnzbd
-            server: homelab
-            container: sabnzbd
-            widget:
-              type: sabnzbd
-              url: http://sabnzbd:8080
-              key: "{{HOMEPAGE_FILE_SABNZBD_API_KEY}}"
-        - Newt:
-            icon: sh-pangolin
-            server: homelab
-            container: newt
-        - Firefly III:
-            href: http://finance.home.arpa
-            icon: sh-firefly-iii
-            server: homelab
-            container: fireflyiii
-            widget:
-              type: firefly
-              url: http://fireflyiii:8080
-              key: "{{HOMEPAGE_FILE_FIREFLY_III_ACCESS_TOKEN}}"
-        - Mealie:
-            href: http://cooking.home.arpa
-            icon: sh-mealie
-            server: homelab
-            container: mealie
-            widget:
-              type: mealie
-              url: http://mealie:9000
-              key: "{{HOMEPAGE_FILE_MEALIE_API_TOKEN}}"
-              version: 2
-
     - External:
         - visard.me:
             description: "Personal portfolio and blog website."
             icon: https://visard.me/favicon.ico
             href: https://visard.me
             ping: https://visard.me
+
+- Insights:
+    - Homelab:
+        - CPU Usage:
+            widget:
+              type: glances
+              url: http://glances:61208
+              version: 4
+              metric: cpu
+              pointsLimit: 60
+        - GPU Usage (Intel Core i5-14400):
+            widget:
+              type: glances
+              url: http://glances:61208
+              version: 4
+              metric: gpu:intel0
+              chart: false
+        - Memory:
+            widget:
+              type: glances
+              url: http://glances:61208
+              version: 4
+              metric: memory
+              pointsLimit: 60
+        - CPU Temperature:
+            widget:
+              type: glances
+              url: http://glances:61208
+              version: 4
+              metric: sensor:Package id 0
+              pointsLimit: 60
+        - GPU Usage (NVIDIA Tesla P4):
+            widget:
+              type: glances
+              url: http://glances:61208
+              version: 4
+              metric: gpu:nvidia0
+              pointsLimit: 60
+        - Storage:
+            widget:
+              type: glances
+              url: http://glances:61208
+              version: 4
+              metric: fs:/etc/glances
+              chart: false
+
+    - NAS:
+        - NAS Left Side:
+            - CPU Usage:
+                widget:
+                  type: glances
+                  url: http://192.168.2.3:61208
+                  version: 5
+                  metric: cpu
+                  pointsLimit: 60
+            - CPU Temperature:
+                widget:
+                  type: glances
+                  url: http://192.168.2.3:61208
+                  version: 5
+                  metric: sensor:Package id 0
+                  pointsLimit: 60
+            - Memory:
+                widget:
+                  type: glances
+                  url: http://192.168.2.3:61208
+                  version: 5
+                  metric: memory
+                  pointsLimit: 60
+        - NAS Right Side:
+            - Main Storage:
+                widget:
+                  type: glances
+                  url: http://192.168.2.3:61208
+                  version: 5
+                  metric: fs:/etc/glances # /mnt/nas/main-storage
+                  chart: false
+            - Cache:
+                widget:
+                  type: glances
+                  url: http://192.168.2.3:61208
+                  version: 5
+                  metric: fs:/mnt/nas/cache
+                  chart: false
+            - NAS Links:
+                - NAS Admin Panel:
+                    name: Admin Panel
+                    href: http://nas.home.arpa
+                    icon: mdi-nas-#ffffff
+                - NAS System Monitor:
+                    name: System Monitor
+                    href: http://nas.home.arpa/glances
+                    icon: mdi-format-list-group-#ffffff
+
+        # - Grafana:
+        #     href: http://grafana.home.arpa
+        #     icon: sh-grafana
+        #     server: homelab
+        #     container: grafana
+        # - Prometheus:
+        #     href: http://prometheus.home.arpa
+        #     icon: sh-prometheus
+        #     server: homelab
+        #     container: prometheus
+        # - Pi-Hole:
+        #     href: http://dns.home.arpa
+        #     icon: sh-pi-hole
+        #     server: homelab
+        #     container: pihole
+        #     widget:
+        #       type: pihole
+        #       url: http://pihole:80
+        #       version: 6
+        #       key: "{{HOMEPAGE_FILE_PIHOLE_KEY}}"
+        #       fields: ["queries", "blocked"]
+        # - File Browser:
+        #     href: http://files.home.arpa
+        #     icon: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/files.svg
+        #     server: homelab
+        #     container: filebrowser
+        #     # widget: # incompatible with File Browser Quantum
+        #     #   type: filebrowser
+        #     #   url: http://filebrowser:80
+        # - Caddy:
+        #     icon: sh-caddy
+        #     server: homelab
+        #     container: caddy
+        #     widgets:
+        #       - type: caddy
+        #         url: http://caddy:2019
+        # - Jellyfin:
+        #     href: http://tv.home.arpa
+        #     icon: sh-jellyfin
+        #     server: homelab
+        #     container: jellyfin
+        #     widget:
+        #       type: jellyfin
+        #       url: http://jellyfin:8096
+        #       key: "{{HOMEPAGE_FILE_JELLYFIN_API_KEY}}"
+        #       version: 2
+        #       enableBlocks: true
+        #       enableNowPlaying: true
+        #       enableUser: true
+        #       enableMediaControl: false
+        #       showEpisodeNumber: true
+        #       expandOneStreamToTwoRows: false
+        # - Dreeve:
+        #     href: http://sport.home.arpa
+        #     icon: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/svg/dreeve.svg
+        #     server: homelab
+        #     container: dreeve
+        # - Your Spotify:
+        #     href: http://spotify.home.arpa
+        #     icon: sh-spotify
+        #     server: homelab
+        #     container: your_spotify
+        #     widget:
+        #       type: yourspotify
+        #       url: http://your_spotify:8080
+        #       key: "{{HOMEPAGE_FILE_YOURSPOTIFY_KEY}}"
+        #       interval: month
+        # - Sonarr:
+        #     href: http://sonarr.home.arpa
+        #     icon: sh-sonarr
+        #     server: homelab
+        #     container: sonarr
+        #     widget:
+        #       type: sonarr
+        #       url: http://sonarr:8989
+        #       key: "{{HOMEPAGE_FILE_SONARR_API_KEY}}"
+        #       enableQueue: true # optional, defaults to false
+        # - Radarr:
+        #     href: http://radarr.home.arpa
+        #     icon: sh-radarr
+        #     server: homelab
+        #     container: radarr
+        #     widget:
+        #       type: radarr
+        #       url: http://radarr:7878
+        #       key: "{{HOMEPAGE_FILE_RADARR_API_KEY}}"
+        #       enableQueue: true # optional, defaults to false
+        # - Prowlarr:
+        #     href: http://prowlarr.home.arpa
+        #     icon: sh-prowlarr
+        #     server: homelab
+        #     container: prowlarr
+        #     widget:
+        #       type: prowlarr
+        #       url: http://prowlarr:9696
+        #       key: "{{HOMEPAGE_FILE_PROWLARR_API_KEY}}"
+        # - Seerr:
+        #     href: http://seerr.home.arpa
+        #     icon: sh-seerr
+        #     server: homelab
+        #     container: seerr
+        #     widget:
+        #       type: seerr
+        #       url: http://seerr:5055
+        #       key: "{{HOMEPAGE_FILE_SEERR_API_KEY}}"
+        # - Sabnzbd:
+        #     href: http://sabnzbd.home.arpa
+        #     icon: sh-sabnzbd
+        #     server: homelab
+        #     container: sabnzbd
+        #     widget:
+        #       type: sabnzbd
+        #       url: http://sabnzbd:8080
+        #       key: "{{HOMEPAGE_FILE_SABNZBD_API_KEY}}"
+        # - Newt:
+        #     icon: sh-pangolin
+        #     server: homelab
+        #     container: newt
+        # - Firefly III:
+        #     href: http://finance.home.arpa
+        #     icon: sh-firefly-iii
+        #     server: homelab
+        #     container: fireflyiii
+        #     widget:
+        #       type: firefly
+        #       url: http://fireflyiii:8080
+        #       key: "{{HOMEPAGE_FILE_FIREFLY_III_ACCESS_TOKEN}}"
+        # - Mealie:
+        #     href: http://cooking.home.arpa
+        #     icon: sh-mealie
+        #     server: homelab
+        #     container: mealie
+        #     widget:
+        #       type: mealie
+        #       url: http://mealie:9000
+        #       key: "{{HOMEPAGE_FILE_MEALIE_API_TOKEN}}"
+        #       version: 2
 
 - Calendar:
     - Calendar:
